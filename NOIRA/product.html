@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOIRA | Product Details</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@400;700&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="logo.png" type="image/png">
+  <style>
+    :root {
+      --primary: #ff0055;
+      --secondary: #00a2ff;
+      --accent: #ffcc00;
+      --bg: #f8f8f8;
+      --text: #1a1a1a;
+      --card: #ffffff;
+      --nav: rgba(255,255,255,0.9);
+    }
+    .dark {
+      --primary: #ff3366;
+      --secondary: #00ccff;
+      --accent: #ffdd33;
+      --bg: #121212;
+      --text: #f0f0f0;
+      --card: #1e1e1e;
+      --nav: rgba(30,30,30,0.9);
+    }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      padding: 12px 30px;
+      border-radius: 9999px;
+      font-weight: 600;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(255,0,85,0.4);
+    }
+    .sticker-options {
+      display: none;
+      margin-top: 10px;
+      padding: 10px;
+      background-color: rgba(0,0,0,0.05);
+      border-radius: 8px;
+    }
+        #mobileMenu {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 100vh;
+      background: var(--card);
+      z-index: 40;
+      transform: translateY(-100%);
+      transition: transform 0.3s ease;
+      padding-top: 100px;
+      overflow-y: auto;
+    }
+    
+    #mobileMenu.open {
+      transform: translateY(0);
+    }
+    
+    #mobileMenu a {
+      display: block;
+      padding: 12px 20px;
+      font-size: 1.1rem;
+      color: var(--text);
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+    
+    #mobileMenu a:hover {
+      background: rgba(0,0,0,0.05);
+      color: var(--primary);
+    }
+    
+    #mobileMenuButton {
+      z-index: 50;
+      padding: 0.5rem;
+      background-color: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 1.5rem;
+      transition: all 0.3s ease;
+    }
+    
+    #mobileMenuButton:hover {
+      color: var(--primary);
+    }
+    
+    #mobileMenuButton.open {
+      color: var(--primary);
+    }
+
+  </style>
+</head>
+<body class="dark">
+  <div class="theme-toggle fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-[var(--primary)] text-white flex items-center justify-center cursor-pointer shadow-xl border-2 border-[var(--accent)]" id="themeToggle">
+    <i class="fas fa-moon" id="themeIcon"></i>
+  </div>
+<!-- Navigation -->
+  <nav class="nav-glass fixed top-0 left-0 right-0 z-50 py-4 px-6 flex justify-between items-center">
+    <div class="flex items-center">
+      <img src="mario.png" alt="Noira Logo" class="h-12 mr-4">
+      <h1 class="text-xl font-bold pixel-font glow-text">NOIRA</h1>
+    </div>
+    <div class="hidden md:flex space-x-8">
+      <a href="#polaroids" class="text-lg font-semibold hover:text-primary transition-colors">Polaroids</a>
+      <a href="#cases" class="text-lg font-semibold hover:text-primary transition-colors">Phone Cases</a>
+      <a href="#keychains" class="text-lg font-semibold hover:text-primary transition-colors">Keychains</a>
+      <a href="#about" class="text-lg font-semibold hover:text-primary transition-colors">About</a>
+    </div>
+    <div class="md:hidden">
+      <button id="mobileMenuButton" class="text-2xl">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="fixed top-0 left-0 right-0 bg-card z-40 pt-20 pb-8 px-6 shadow-lg md:hidden">
+    <div class="flex flex-col space-y-4">
+      <a href="#polaroids" class="text-lg font-semibold py-2 border-b border-gray-200">Polaroids</a>
+      <a href="#cases" class="text-lg font-semibold py-2 border-b border-gray-200">Phone Cases</a>
+      <a href="#keychains" class="text-lg font-semibold py-2 border-b border-gray-200">Keychains</a>
+      <a href="#about" class="text-lg font-semibold py-2">About</a>
+    </div>
+  </div>
+
+  <main class="pt-32 px-6 max-w-6xl mx-auto">
+    <div class="grid md:grid-cols-2 gap-12 items-start bg-[var(--card)] p-8 rounded-2xl shadow-2xl">
+      <div>
+        <img id="product-img" src="" alt="Product Image" class="w-full rounded-lg border-4 border-[var(--accent)] shadow-lg">
+      </div>
+      <div>
+        <h1 id="product-title" class="text-4xl font-bold mb-4"></h1>
+        <p id="product-price" class="text-2xl font-semibold text-[var(--primary)] mb-4"></p>
+        <p id="product-description" class="mb-6"></p>
+
+        <label class="block mb-2 font-semibold">Upload Your Image</label>
+        <input type="file" id="photo-upload" class="mb-4 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-[var(--accent)] file:text-white hover:file:bg-yellow-400" accept="image/*">
+        <img id="preview-image" class="hidden w-40 h-40 object-cover rounded-lg border mt-2">
+
+        <label class="block mt-4 mb-2 font-semibold">Custom Text (optional)</label>
+        <input type="text" id="custom-text" class="w-full p-3 rounded-lg bg-[var(--bg)] border mb-4">
+
+        <label class="block mb-2 font-semibold">Polaroid Type</label>
+        <select id="polaroid-type" class="w-full p-3 rounded-lg bg-[var(--bg)] border mb-4">
+          <option value="">Select Polaroid Type</option>
+          <option value="hard-pvc">Hard PVC Polaroid</option>
+          <option value="matte">Matte Polaroid</option>
+          <option value="glossy">Glossy Polaroid</option>
+          <option value="sticker">Sticker Polaroid</option>
+        </select>
+
+        <div id="sticker-options" class="sticker-options">
+          <label class="block mb-2 font-semibold">Sticker Size</label>
+          <select id="sticker-size" class="w-full p-3 rounded-lg bg-[var(--bg)] border mb-4">
+            <option value="mini">Mini (3x3 inches)</option>
+            <option value="normal" selected>Normal (4x4 inches)</option>
+            <option value="big">Bigger than usual (6x6 inches)</option>
+          </select>
+        </div>
+
+        <label class="block mb-2 font-semibold">Quantity</label>
+        <input type="number" id="quantity" value="1" min="1" max="20" class="w-20 p-2 rounded-lg text-center border mb-6">
+
+        <div class="flex items-center mb-6">
+          <input type="checkbox" id="gift-toggle" class="mr-3">
+          <label for="gift-toggle">🎁 Gift Wrap (+₹25)</label>
+        </div>
+
+        <button id="buy-now-btn" class="btn-primary w-full flex justify-center items-center space-x-2" disabled>
+          <i class="fab fa-whatsapp"></i>
+          <span>Order via WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      themeIcon.classList.toggle('fa-sun');
+      themeIcon.classList.toggle('fa-moon');
+    });
+
+    const params = new URLSearchParams(location.search);
+    const name = params.get('name');
+    const price = params.get('price');
+    const image = params.get('image');
+    const desc = params.get('desc');
+
+    document.getElementById('product-title').textContent = name;
+    document.getElementById('product-price').textContent = `₹${price}`;
+    document.getElementById('product-img').src = image;
+    document.getElementById('product-description').textContent = desc;
+
+    const photoUpload = document.getElementById('photo-upload');
+    const preview = document.getElementById('preview-image');
+    const buyBtn = document.getElementById('buy-now-btn');
+    const polaroidType = document.getElementById('polaroid-type');
+    const stickerOptions = document.getElementById('sticker-options');
+    let uploadedURL = '';
+
+    // Show/hide sticker options based on polaroid type selection
+    polaroidType.addEventListener('change', function() {
+      if (this.value === 'sticker') {
+        stickerOptions.style.display = 'block';
+      } else {
+        stickerOptions.style.display = 'none';
+      }
+    });
+
+    photoUpload.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        preview.src = reader.result;
+        preview.classList.remove('hidden');
+        upload(file);
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function upload(file) {
+      const data = new FormData();
+      data.append('file', file);
+      data.append('upload_preset', 'noira_unsigned');
+      fetch('https://api.cloudinary.com/v1_1/dfb2955b0/image/upload', {
+        method: 'POST',
+        body: data
+      })
+        .then(res => res.json())
+        .then(res => {
+          uploadedURL = res.secure_url;
+          buyBtn.disabled = false;
+        })
+        .catch(() => alert('Upload failed. Try again.'));
+    }
+
+    buyBtn.addEventListener('click', () => {
+      const qty = document.getElementById('quantity').value;
+      const text = document.getElementById('custom-text').value;
+      const pType = document.getElementById('polaroid-type').value;
+      const pTypeText = document.getElementById('polaroid-type').options[document.getElementById('polaroid-type').selectedIndex].text;
+      const stickerSize = pType === 'sticker' ? document.getElementById('sticker-size').options[document.getElementById('sticker-size').selectedIndex].text : '';
+      const gift = document.getElementById('gift-toggle').checked;
+      const total = price * qty + (gift ? 25 : 0);
+      
+      const msg = `🛍️ *NOIRA Order Request*\n\n` +
+        `✨ *Product:* ${name}\n` +
+        `💰 *Price:* ₹${price} per piece\n` +
+        `📦 *Quantity:* ${qty}\n` +
+        `💵 *Total:* ₹${total}\n` +
+        `🖼️ *Polaroid Type:* ${pTypeText}\n` +
+        (pType === 'sticker' ? `📏 *Sticker Size:* ${stickerSize}\n` : '') +
+        (text ? `🖋️ *Text:* ${text}\n` : '') +
+        `🎁 *Gift Wrap:* ${gift ? 'Yes' : 'No'}\n` +
+        `📎 *Image:* ${uploadedURL}`;
+      
+      const wa = `https://wa.me/919016144228?text=${encodeURIComponent(msg)}`;
+      window.open(wa, '_blank');
+    });
+  </script>
+</body>
+</html>

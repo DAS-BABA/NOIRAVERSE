@@ -1,0 +1,2208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noira | Custom Polaroids, Phone Cases & Skins</title>
+  <meta name="description" content="Buy custom polaroids, phone cases & skins. Upload your photos and order easily on WhatsApp. Noira - Uniquely Yours.">
+  <meta name="keywords" content="Noira, custom polaroids, phone cases, photo skins, Noira store, Saumil, Darkshiv, DASTHALA, buy custom gifts">
+  
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:title" content="Noira – Custom Polaroids & Phone Cases">
+  <meta property="og:description" content="Create beautiful polaroids, phone cases, and more at Noira.">
+  <meta property="og:image" content="https://noira.netlify.app/your-thumbnail.jpg">
+  <meta property="og:url" content="https://noira.netlify.app">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&family=Parisienne&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="logo.png" type="image/png">
+  
+  <!-- Google Verification -->
+  <meta name="google-site-verification" content="FodlZVTsRQCzDufKid4Swe7muuTOzwdHeCR9VByHu-Q">
+  
+  <!-- Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Noira",
+    "url": "https://noira.netlify.app",
+    "logo": "https://noira.netlify.app/logo.png",
+    "sameAs": [
+      "https://www.instagram.com/noira.verse/",
+      "https://wa.me/+919016144228"
+    ]
+  }
+  </script>
+  
+  <style>
+    :root {
+      --gold: #D4AF37;
+      --silver: #C0C0C0;
+      --black: #1A1A1A;
+      --red: red;
+      --white: #FFFFFF;
+      --cream: #F5F5F0;
+      --light-gold: #F0E6D2;
+      --dark-gold: #B8860B;
+      --rose-gold: #B76E79;
+      --shadow: 0 15px 35px rgba(0,0,0,0.1);
+      --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--cream);
+      color: var(--black);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    
+    h1, h2, h3, h4, .logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: var(--transition);
+    }
+    
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+    
+    .container {
+      width: 90%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    .section-title {
+      font-size: 2.8rem;
+      margin-bottom: 2rem;
+      text-align: center;
+      position: relative;
+      display: inline-block;
+      width: 100%;
+    }
+    
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    
+    .btn {
+      display: inline-block;
+      padding: 15px 35px;
+      border-radius: 50px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 0.9rem;
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+    
+    .btn:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 100%;
+      background-color: rgba(255,255,255,0.2);
+      transition: all 0.4s ease;
+      z-index: -1;
+    }
+    
+    .btn:hover:before {
+      width: 100%;
+    }
+    
+    .btn-gold {
+      background-color: var(--gold);
+      color: var(--black);
+    }
+    
+    .btn-silver {
+      background-color: var(--silver);
+      color: var(--black);
+    }
+    
+    .btn-black {
+      background-color: var(--black);
+      color: var(--white);
+    }
+    
+    .btn-white {
+      background-color: var(--white);
+      color: var(--black);
+      border: 1px solid var(--black);
+    }
+    
+    /* Header Styles */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 20px 0;
+      background-color: rgba(255,255,255,0.95);
+      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+      z-index: 1000;
+      transition: all 0.4s ease;
+    }
+    
+    header.scrolled {
+      padding: 15px 0;
+      background-color: rgba(255,255,255,0.98);
+      box-shadow: 0 5px 30px rgba(0,0,0,0.1);
+    }
+    
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+    
+    .logo img {
+      height: 50px;
+      transition: var(--transition);
+    }
+    
+    .logo-text {
+      font-family: 'Parisienne', cursive;
+      font-size: 1.8rem;
+      margin-left: 10px;
+      color: var(--gold);
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+    }
+    
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+    
+    nav ul li {
+      margin-left: 30px;
+      position: relative;
+    }
+    
+    nav ul li a {
+      font-weight: 500;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      padding: 5px 0;
+    }
+    
+    nav ul li:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--gold);
+      transition: var(--transition);
+    }
+    
+    nav ul li:hover:after {
+      width: 100%;
+    }
+    
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--black);
+    }
+    
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 150px 0 100px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(245,245,240,0.9) 0%, rgba(245,245,240,0.8) 100%), 
+                  url('hero\ image\ for\ noira\ .png') no-repeat center center/cover;
+    }
+    
+    .hero-content {
+      max-width: 600px;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .hero-title {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+    
+    .hero-title span {
+      color: var(--gold);
+      font-weight: 700;
+    }
+    
+    .hero-subtitle {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      color: #555;
+    }
+    
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 30px;
+    }
+    
+    .hero-image {
+      position: absolute;
+      right: 5%;
+      top: 30%;
+      transform: translateY(-50%);
+      width: 45%;
+      max-width: 600px;
+      z-index: 1;
+    }
+    
+    .polaroid-stack {
+      position: relative;
+      width: 100%;
+      height: 500px;
+    }
+    
+    .polaroid-item {
+      position: absolute;
+      border: 15px solid white;
+      border-bottom: 60px solid white;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+      background-color: white;
+      transition: var(--transition);
+      overflow: hidden;
+    }
+    
+    .polaroid-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .polaroid-1 {
+      width: 60%;
+      height: 70%;
+      top: 0;
+      right: 0;
+      transform: rotate(5deg);
+      z-index: 3;
+    }
+    
+    .polaroid-2 {
+      width: 55%;
+      height: 65%;
+      top: 10%;
+      right: 10%;
+      transform: rotate(-3deg);
+      z-index: 2;
+      filter: brightness(0.95);
+    }
+    
+    .polaroid-3 {
+      width: 50%;
+      height: 60%;
+      top: 20%;
+      right: 20%;
+      transform: rotate(8deg);
+      z-index: 1;
+      filter: brightness(0.9);
+    }
+    
+    .polaroid-item:hover {
+      transform: rotate(0deg) scale(1.05);
+      z-index: 4;
+    }
+    
+    /* Featured Section */
+    .featured {
+      padding: 100px 0;
+      position: relative;
+    }
+    
+    .featured:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://images.unsplash.com/photo-1556740738-b6a63e27c4df?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80') no-repeat center center/cover;
+      opacity: 0.03;
+      z-index: -1;
+    }
+    
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 50px;
+    }
+    
+    .product-card {
+      background-color: var(--white);
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      position: relative;
+    }
+    
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+    
+    .product-image {
+      height: 350px;
+      overflow: hidden;
+      position: relative;
+    }
+    
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s ease;
+    }
+    
+    .product-card:hover .product-image img {
+      transform: scale(1.05);
+    }
+    
+    .product-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background-color: var(--gold);
+      color: var(--black);
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      z-index: 2;
+    }
+    
+    .product-info {
+      padding: 25px;
+    }
+    
+    .product-title {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+    }
+    
+    .product-price {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+    
+    .product-desc {
+      color: #666;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+    }
+    
+    /* Polaroid Preview Section */
+    .polaroid-preview {
+      padding: 80px 0;
+      background: linear-gradient(135deg, rgba(245,245,240,0.9) 0%, rgba(255,255,255,1) 100%);
+      text-align: center;
+    }
+    
+    .frame-selector {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 30px 0;
+      flex-wrap: wrap;
+    }
+    
+    .frame-btn {
+      padding: 12px 25px;
+      border: 2px solid var(--gold);
+      background-color: transparent;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .frame-btn i {
+      font-size: 1.2rem;
+    }
+    
+    .frame-btn.active, .frame-btn:hover {
+      background-color: var(--gold);
+      color: var(--black);
+    }
+    
+    .upload-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 30px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--dark-gold) 100%);
+      color: var(--black);
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      margin: 20px 0;
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+    }
+    
+    .upload-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+    }
+    
+    .preview-container {
+      display: inline-block;
+      position: relative;
+      margin: 40px 0;
+    }
+    
+    .frame-image {
+      width: 350px;
+      height: auto;
+      filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));
+    }
+    
+    .uploaded-image {
+      position: absolute;
+      top: 25px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 300px;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 5px;
+      display: none;
+    }
+    
+    /* Guidelines Section */
+    .guidelines {
+      padding: 80px 0;
+      background-color: var(--white);
+    }
+    
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      margin-top: 40px;
+    }
+    
+    .rule-card {
+      background-color: var(--cream);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      border-top: 3px solid var(--gold);
+    }
+    
+    .rule-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .rule-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 15px;
+    }
+    
+    .rule-title {
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+    }
+    
+    .rule-desc {
+      color: #666;
+      font-size: 0.95rem;
+    }
+    
+    /* About Section */
+    .about {
+      padding: 100px 0;
+      background: linear-gradient(135deg, rgba(245,245,240,0.9) 0%, rgba(255,255,255,1) 100%);
+    }
+    
+    .about-container {
+      display: flex;
+      align-items: center;
+      gap: 50px;
+    }
+    
+    .about-content {
+      flex: 1;
+    }
+    
+    .about-title {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+    
+    .about-title span {
+      color: var(--gold);
+    }
+    
+    .about-text {
+      margin-bottom: 30px;
+      color: #555;
+    }
+    
+    .steps-list {
+      margin-bottom: 40px;
+    }
+    
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 20px;
+    }
+    
+    .step-number {
+      background-color: var(--gold);
+      color: var(--black);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      margin-right: 15px;
+      flex-shrink: 0;
+    }
+    
+    .step-text {
+      color: #555;
+    }
+    
+    .about-image {
+      flex: 1;
+      position: relative;
+    }
+    
+    .about-img {
+      width: 100%;
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+    }
+    
+    .about-badge {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      background-color: var(--gold);
+      color: var(--black);
+      padding: 15px 25px;
+      border-radius: 10px;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+      transform: rotate(5deg);
+    }
+    
+    /* Team Section */
+    .team {
+      padding: 100px 0;
+      background: url('https://images.unsplash.com/photo-1519750783826-e2420f4d687f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1287&q=80') no-repeat center center/cover;
+      position: relative;
+      text-align: center;
+    }
+    
+    .team:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(0,0,0,0.8) 0%, rgba(26,26,26,0.9) 100%);
+      z-index: 1;
+    }
+    
+    .team .container {
+      position: relative;
+      z-index: 2;
+    }
+    
+    .team-title {
+      color: var(--white);
+      font-size: 3rem;
+      margin-bottom: 15px;
+    }
+    
+    .team-subtitle {
+      color: var(--gold);
+      font-size: 1.2rem;
+      margin-bottom: 50px;
+      font-family: 'Parisienne', cursive;
+    }
+    
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 50px;
+    }
+    
+    .team-card {
+      background-color: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      padding: 30px;
+      transition: var(--transition);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+    
+    .team-card:hover {
+      transform: translateY(-10px);
+      background-color: rgba(212, 175, 55, 0.1);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    }
+    
+    .team-img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--gold);
+      margin: 0 auto 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    
+    .team-name {
+      color: var(--white);
+      font-size: 1.5rem;
+      margin-bottom: 5px;
+    }
+    
+    .team-role {
+      color: var(--gold);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+    
+    .team-desc {
+      color: rgba(255,255,255,0.8);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+    
+    .team-social {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+    
+    .team-social a {
+      color: var(--white);
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: rgba(255,255,255,0.1);
+      transition: var(--transition);
+    }
+    
+    .team-social a:hover {
+      background-color: var(--gold);
+      color: var(--black);
+    }
+    
+    /* Contact Section */
+    .contact {
+      padding: 100px 0;
+      background-color: var(--white);
+    }
+    
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 50px;
+    }
+    
+    .contact-card {
+      background-color: var(--cream);
+      padding: 40px 30px;
+      border-radius: 15px;
+      text-align: center;
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+    }
+    
+    .contact-card:hover {
+      transform: translateY(-10px);
+    }
+    
+    .contact-icon {
+      font-size: 2.5rem;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+    
+    .contact-title {
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+    }
+    
+    .contact-info {
+      color: #555;
+      margin-bottom: 25px;
+    }
+    
+    /* Footer */
+    footer {
+      background-color: var(--black);
+      color: var(--white);
+      padding: 80px 0 30px;
+      position: relative;
+    }
+    
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+      margin-bottom: 60px;
+    }
+    
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    
+    .footer-logo img {
+      height: 40px;
+    }
+    
+    .footer-logo-text {
+      font-family: 'Parisienne', cursive;
+      font-size: 1.8rem;
+      margin-left: 10px;
+      color: var(--gold);
+    }
+    
+    .footer-about {
+      margin-bottom: 20px;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.8;
+    }
+    
+    .footer-social {
+      display: flex;
+      gap: 15px;
+    }
+    
+    .footer-social a {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+    
+    .footer-social a:hover {
+      background-color: var(--gold);
+      color: var(--black);
+    }
+    
+    .footer-title {
+      font-size: 1.3rem;
+      margin-bottom: 25px;
+      position: relative;
+      padding-bottom: 10px;
+    }
+    
+    .footer-title:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 50px;
+      height: 2px;
+      background-color: var(--gold);
+    }
+    
+    .footer-links li {
+      margin-bottom: 12px;
+      list-style: none;
+    }
+    
+    .footer-links a {
+      color: rgba(255,255,255,0.7);
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .footer-links a:hover {
+      color: var(--gold);
+      padding-left: 5px;
+    }
+    
+    .footer-links i {
+      font-size: 0.8rem;
+    }
+    
+    .footer-newsletter p {
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 20px;
+    }
+    
+    .newsletter-form {
+      display: flex;
+    }
+    
+    .newsletter-input {
+      flex: 1;
+      padding: 12px 15px;
+      border: none;
+      border-radius: 5px 0 0 5px;
+      font-family: 'Montserrat', sans-serif;
+    }
+    
+    .newsletter-btn {
+      background-color: var(--gold);
+      color: var(--black);
+      border: none;
+      padding: 0 20px;
+      border-radius: 0 5px 5px 0;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    
+    .newsletter-btn:hover {
+      background-color: var(--dark-gold);
+    }
+    
+    .footer-bottom {
+      text-align: center;
+      padding-top: 30px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.5);
+      font-size: 0.9rem;
+    }
+    
+    /* Back to Top Button */
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      background-color: var(--gold);
+      color: var(--black);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+      z-index: 999;
+    }
+    
+    .back-to-top.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    .back-to-top:hover {
+      transform: translateY(-5px);
+    }
+    
+    /* Responsive Styles */
+    @media (max-width: 1200px) {
+      .hero-title {
+        font-size: 3rem;
+      }
+      
+      .section-title {
+        font-size: 2.5rem;
+      }
+    }
+    
+    @media (max-width: 992px) {
+      .hero {
+        padding: 120px 0 80px;
+      }
+      
+      .hero-content {
+        max-width: 100%;
+        text-align: center;
+      }
+      
+      .hero-buttons {
+        justify-content: center;
+      }
+      
+      .hero-image {
+        position: relative;
+        width: 100%;
+        margin-top: 50px;
+        right: auto;
+        top: auto;
+        transform: none;
+      }
+      
+      .about-container {
+        flex-direction: column;
+      }
+      
+      .about-content, .about-image {
+        width: 100%;
+      }
+      
+      .about-image {
+        margin-top: 40px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .mobile-menu-btn {
+        display: block;
+      }
+      
+      nav ul {
+        position: fixed;
+        top: 80px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 80px);
+        background-color: var(--white);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 30px;
+        transition: var(--transition);
+      }
+      
+      nav ul.active {
+        left: 0;
+      }
+      
+      nav ul li {
+        margin-left: 0;
+      }
+      
+      .hero-title {
+        font-size: 2.5rem;
+      }
+      
+      .hero-subtitle {
+        font-size: 1.1rem;
+      }
+      
+      .section-title {
+        font-size: 2.2rem;
+      }
+      
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .footer-content {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .hero-title {
+        font-size: 2rem;
+      }
+      
+      .section-title {
+        font-size: 1.8rem;
+      }
+      
+      .btn {
+        padding: 12px 25px;
+        font-size: 0.8rem;
+      }
+      
+      .frame-btn {
+        padding: 10px 15px;
+        font-size: 0.9rem;
+      }
+      
+      .preview-container {
+        transform: scale(0.9);
+      }
+    }
+    
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .fade-in {
+      animation: fadeIn 1s ease forwards;
+    }
+    
+    .delay-1 {
+      animation-delay: 0.2s;
+    }
+    
+    .delay-2 {
+      animation-delay: 0.4s;
+    }
+    
+    .delay-3 {
+      animation-delay: 0.6s;
+    }
+    
+    .delay-4 {
+      animation-delay: 0.8s;
+    }
+    
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: var(--cream);
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: var(--gold);
+      border-radius: 5px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--dark-gold);
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header id="header">
+    <div class="container header-container">
+      <div class="logo">
+        <img src="star.png" alt="Noira Logo">
+        <span class="logo-text">Noira</span>
+      </div>
+      
+      <button class="mobile-menu-btn" id="mobileMenuBtn">
+        <i class="fas fa-bars"></i>
+      </button>
+      
+      <nav>
+        <ul id="navMenu">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#polaroids">Polaroids</a></li>
+          <li><a href="#cases">Phone Cases</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content fade-in">
+        <h1 class="hero-title">Custom Memories, <span>Perfectly Crafted</span></h1>
+        <p class="hero-subtitle">Premium polaroids, phone cases & skins made just for you. Carry your favorite moments everywhere you go.</p>
+        
+        <div class="hero-buttons">
+          <a href="#polaroids" class="btn btn-gold">
+            <i class="fas fa-star"></i> View Polaroids
+          </a>
+          <a href="#cases" class="btn btn-silver">
+            <i class="fas fa-mobile-alt"></i> Phone Cases
+          </a>
+        </div>
+      </div>
+      
+      <div class="hero-image fade-in delay-1">
+        <div class="polaroid-stack">
+          <div class="polaroid-item polaroid-1">
+            <img src="main pic.jpeg" alt="Polaroid Sample">
+          </div>
+          <div class="polaroid-item polaroid-2">
+            <img src="msd.png" alt="Polaroid Sample">
+          </div>
+          <div class="polaroid-item polaroid-3">
+            <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Polaroid Sample">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+<!--NEW CARD BALANCE CHECK-->
+<!-- Card Info Section -->
+<section id="cards" style="padding: 100px 0; background: linear-gradient(135deg, #f8f8f8 0%, #ffffff 100%);">
+  <div class="container">
+    <h2 class="section-title" style="color: #2d3748;">Noira Card Information</h2>
+    <p class="section-subtitle" style="color: #4a5568;">Please enter your full name to view your Noira card.</p>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: center; margin-bottom: 40px;">
+      <!-- Search Input -->
+      <div style="flex: 1 1 300px; max-width: 500px; position: relative;">
+        <input type="text" id="cardSearch" placeholder="Enter your full card number or full name..." 
+               style="width: 100%; padding: 15px 20px; border-radius: 50px; border: 1px solid #e2e8f0; 
+                      font-size: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: all 0.3s ease;"
+               onfocus="this.style.borderColor='#D4AF37'; this.style.boxShadow='0 4px 15px rgba(212, 175, 55, 0.2)'"
+               onblur="this.style.borderColor='#e2e8f0'; this.style.boxShadow='0 4px 15px rgba(0,0,0,0.05)'">
+        <i class="fas fa-search" style="position: absolute; right: 20px; top: 50%; transform: translateY(-50%); color: #a0aec0;"></i>
+      </div>
+
+      <!-- Noira Card Image -->
+      <div style="flex: 0 0 auto;">
+        <img src="card.png" alt="Noira Card" style="width: 220px; max-width: 100%; border-radius: 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.08);">
+      </div>
+    </div>
+
+    <div id="cardsContainer" style="display: none; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 25px;"></div>
+
+    <div id="noResults" style="text-align: center; padding: 40px; display: none;">
+      <img src="https://cdn-icons-png.flaticon.com/512/4076/4076478.png" alt="No results" style="width: 100px; opacity: 0.7; margin-bottom: 20px;">
+      <h3 style="color: #4a5568; margin-bottom: 10px;">No card found</h3>
+      <p style="color: #718096;">Please enter a valid full card holder name</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  @media screen and (max-width: 768px) {
+    #cards .container {
+      flex-direction: column;
+    }
+  }
+
+  .gold-theme {
+    background: linear-gradient(135deg, #D4AF37, #F0E6D2);
+    color: #2d3748;
+  }
+
+  .silver-theme {
+    background: linear-gradient(135deg, #C0C0C0, #E8E8E8);
+    color: #2d3748;
+  }
+
+  .black-theme {
+    background: linear-gradient(135deg, #1a1a1a, #2b2b2b);
+    color: #ffffff;
+  }
+</style>
+
+  </div>
+
+  <div class="preview-box" style="position: relative; display: inline-block; margin-bottom: 2rem;">
+    <img id="frame-image" src="gold-frame.png" alt="Polaroid Frame" style="width: 320px; height: auto; border-radius: 12px;">
+    <img id="uploaded-image" src="" alt="Upload Your Photo." style="position: absolute; top: 25px; left: 50%; transform: translateX(-50%); width: 280px; height: 400px; object-fit: cover; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+  </div>
+
+  <br> 
+  <button style="background: #000; color: #fff; padding: 0.8rem 1.8rem; font-size: 16px; border: none; border-radius: 10px; cursor: pointer; transition: 0.3s;" onclick="
+    if (!window.uploadedCloudinaryURL) {
+      alert('Please upload your photo first.');
+      return;
+    }
+    var msg = `Hey! I want to order a custom Polaroid with *${window.selectedFrame || 'Gold'}* frame. Here's my photo:\n${window.uploadedCloudinaryURL}`;
+    window.open(`https://wa.me/919016144228?text=${encodeURIComponent(msg)}`, '_blank');
+  ">
+    Order Now
+  </button>
+</section>
+
+</section>
+<section id="guidelines" class="guidelines-section">
+  <div class="container">
+    <h2>Polaroid Ordering Guidelines</h2>
+    <div class="rules-list">
+      <div class="rule-card">
+        <h3>1. Content Restrictions</h3>
+        <p>All photos must be appropriate for all audiences. We do not accept NSFW, graphic, violent, or sexual content.</p>
+      </div>
+      <div class="rule-card">
+        <h3>2. Image Quality</h3>
+        <p>For best results, use high-resolution images (minimum 300dpi). Blurry or pixelated photos won't print well.</p>
+      </div>
+      <div class="rule-card">
+        <h3>3. Turnaround Time</h3>
+        <p>Standard orders take minimum 1 to Maximum 3 days to process+ship.</p>
+      </div>
+      <div class="rule-card">
+        <h3>4. Refunds</h3>
+        <p>We can't refund orders due to content violations - please review your images before submitting.</p>
+      </div>
+    </div>
+    <p class="notice">By placing an order, you agree to these guidelines. We reserve the right to refuse any order that violates these rules.</p>
+  </div>
+</section>
+<!-- Polaroids Shop Section -->
+<section class="shop-section" id="polaroids">
+  <div class="container">
+    <h2 class="section-title fade-in">Premium <span>Polaroid Collection</span></h2>
+    <p class="section-subtitle fade-in delay-1">Choose from our exquisite range of custom polaroid frames</p>
+    
+    <div class="product-grid">
+      <!-- Gold Frame Polaroid -->
+      <div class="product-card fade-in delay-2">
+        <!-- <div class="product-badge">BOGO</div> -->
+        <div class="product-image">
+          <img src="gold.png" alt="Gold Frame Polaroid" loading="lazy">
+        </div>
+        <div class="product-info">
+          <h3 class="product-title">Gold Frame Edition</h3>
+          <div class="product-meta">
+            <span class="product-price">Rs 30</span>
+            <span class="product-offer">Buy 1 Get 1 Free</span>
+          </div>
+          <p class="product-desc">Premium gold frame polaroid with your chosen image. Printed on high-quality photo paper.</p>
+          <a href="product.html?name=Gold Frame Edition&price=30(BUY 1 GET 1 FREE)&image=gold.png&desc=Premium gold frame polaroid with your chosen image. Printed on high-quality photo paper." 
+             class="btn btn-gold">
+            <i class="fas fa-shopping-cart"></i> Add to Cart
+          </a>
+        </div>
+      </div>
+      
+      <!-- Silver Frame Polaroid -->
+      <div class="product-card fade-in delay-3">
+        <div class="product-image">
+          <img src="silver.png" alt="Silver Frame Polaroid" loading="lazy">
+        </div>
+        <div class="product-info">
+          <h3 class="product-title">Silver Frame Edition</h3>
+          <div class="product-meta">
+            <span class="product-price">Rs 30</span>
+            <span class="product-offer">Buy 1 Get 1 Free</span>
+          </div>
+          <p class="product-desc">Premium silver frame polaroid with your chosen image. Printed on high-quality photo paper.</p>
+          <a href="product.html?name=Silver Frame Edition&price=30(BUY 1 GET 1 FREE)&image=silver.png&desc=Premium Silver frame polaroid with your chosen image. Printed on high-quality photo paper." 
+             class="btn btn-silver">
+            <i class="fas fa-shopping-cart"></i> Add to Cart
+          </a>
+        </div>
+      </div>
+      
+      <!-- Custom Background Polaroid -->
+      <div class="product-card fade-in delay-4">
+        <div class="product-image">
+          <img src="normal.png" alt="Custom Background Polaroid" loading="lazy">
+        </div>
+        <div class="product-info">
+          <h3 class="product-title">Normal Background</h3>
+          <div class="product-meta">
+            <span class="product-price highlight">Rs 30</span>
+            <span class="product-offer">Buy 1 Get 1 Free</span>
+          </div>
+          <p class="product-desc">Create your own unique polaroid with any background image of your choice.</p>
+          <a href="product.html?name=Normal WHITE Frame Edition&price=30(BUY 1 GET 1 FREE)&image=normal.png&desc=Premium frame polaroid with your chosen image. Printed on high-quality photo paper." 
+             class="btn btn-gold">
+            <i class="fas fa-magic"></i> Customize Now
+          </a>
+        </div>
+      </div>
+
+      <!-- Spotify Background Polaroid -->
+      <div class="product-card fade-in delay-4">
+        <div class="product-image">
+          <img src="spotify product.png" alt="Spotify Background Polaroid" loading="lazy">
+        </div>
+        <div class="product-info">
+          <h3 class="product-title">Spotify song barcode Background</h3>
+          <div class="product-meta">
+            <span class="product-price highlight">Rs 30</span>
+            <span class="product-offer">Buy 1 Get 1 Free</span>
+          </div>
+          <p class="product-desc">Create your own unique polaroid with any song barcode of your choice.</p>
+          <a href="product.html?name=Spotify Frame Edition&price=30(BUY 1 GET 1 FREE)&image=Spotify product.png&desc=Premium frame polaroid with your chosen image. Printed on high-quality photo paper." 
+             class="btn btn-gold">
+            <i class="fas fa-magic"></i> Customize Now
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Shop Section Styles */
+  .shop-section {
+    padding: 100px 0;
+    background: linear-gradient(135deg, rgba(245,245,240,0.9) 0%, rgba(255,255,255,1) 100%);
+  }
+  
+  .section-subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 50px;
+    font-size: 1.1rem;
+  }
+  
+  .product-card {
+    background-color: var(--white);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+    transition: var(--transition);
+    position: relative;
+  }
+  
+  .product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+  }
+  
+  .product-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background-color: var(--gold);
+    color: var(--black);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    z-index: 2;
+  }
+  
+  .product-image {
+    height: 550px;
+    overflow: hidden;
+    position: relative;
+  }
+  
+  .product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+  }
+  
+  .product-card:hover .product-image img {
+    transform: scale(1.05);
+  }
+  
+  .product-info {
+    padding: 25px;
+  }
+  
+  .product-title {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+    color: var(--black);
+  }
+  
+  .product-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+  }
+  
+  .product-price {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  
+  .product-price.highlight {
+    color: #FF0000;
+  }
+  
+  .product-offer {
+    font-size: 0.9rem;
+    background-color: rgba(212, 175, 55, 0.1);
+    color: var(--gold);
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: 600;
+  }
+  
+  .product-desc {
+    color: #666;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+  
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    .product-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .product-image {
+      height: 300px;
+    }
+  }
+</style>
+<section class="shop-section" id="polaroids">
+  <div class="container">
+    <h2 class="section-title fade-in">Premium <span>Keychains</span></h2>
+    
+      <!-- keychain Background Polaroid -->
+      <div class="product-card fade-in delay-4">
+        
+        <div class="product-info">
+          <h3 class="product-title">Custom Keychain</h3>
+          <div class="product-meta">
+            <span class="product-price highlight">Rs 100</span>
+          </div>
+          <p class="product-desc">Create your own unique keychain with any photo of your choice.</p>
+          <a href="product.html?name=Custom Keychain&price=100&image=keychain.jpeg&desc=Premium custom keychain with your chosen image." 
+             class="btn btn-gold">
+            <i class="fas fa-magic"></i> Customize Now
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Phone Cases & Skins Section -->
+<section class="shop-section" id="cases" style="background: linear-gradient(135deg, rgba(249,249,249,0.9) 0%, rgba(255,255,255,1) 100%);">
+  <div class="container">
+    <h2 class="section-title fade-in">Custom <span>Phone Cases & Skins</span></h2>
+    <p class="section-subtitle fade-in delay-1">Coming soon - Be the first to pre-order these premium accessories</p>
+    
+    <div class="product-grid">
+      <!-- Photo Print Case -->
+      <div class="product-card fade-in delay-2">
+        <div class="product-badge">COMING SOON</div>
+        <div class="product-image">
+          <img src="iphone case.png" alt="Custom Photo Case" loading="lazy">
+        </div>
+        <div class="product-info">
+          <h3 class="product-title">Photo Print Case</h3>
+          <div class="product-meta">
+            <span class="product-price" style="color: #888;">Available Soon</span>
+          </div>
+          <p class="product-desc">Premium custom phone cases with your favorite photo printed in high resolution.</p>
+          <a href="https://wa.me/+919016144228?text=I%20want%20to%20PRE-ORDER%20the%20Custom%20Photo%20Print%20Phone%20Case%20from%20Noira!" 
+             class="btn btn-gold" target="_blank">
+            <i class="fas fa-calendar-plus"></i> Pre-Order Now
+          </a>
+        </div>
+      </div>
+      
+      <!-- Photo Print Skin -->
+      <div class="product-card fade-in delay-3">
+        <div class="product-badge">COMING SOON</div>
+        <div class="product-image">
+          <img src="skin.png" alt="Custom Photo Skin" loading="lazy">
+        </div>
+        <div class="product-info">
+          <h3 class="product-title">Photo Print Skin</h3>
+          <div class="product-meta">
+            <span class="product-price" style="color: #888;">Available Soon</span>
+          </div>
+          <p class="product-desc">High-quality adhesive skins to personalize your device with your special memories.</p>
+          <a href="https://wa.me/+919016144228?text=I%20want%20to%20PRE-ORDER%20the%20Custom%20Photo%20Print%20Phone%20Skin%20from%20Noira!" 
+             class="btn btn-gold" target="_blank">
+            <i class="fas fa-calendar-plus"></i> Pre-Order Now
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Additional Styles for Coming Soon Items */
+  .product-badge {
+    background-color: #888;
+    color: white;
+  }
+  
+  .coming-soon .product-image {
+    position: relative;
+  }
+  
+  .coming-soon .product-image:after {
+    content: 'COMING SOON';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(0,0,0,0.7);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: 600;
+    font-size: 1.1rem;
+  }
+</style>
+<section id="about" class="about" style="display: flex; align-items: center; justify-content: center; padding: 60px 20px; background: #f9f9f9;">
+  <div style="max-width: 1200px; width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 40px;">
+    
+    <div style="flex: 1; min-width: 300px; animation: fadeInLeft 1s;">
+      <h2 style="font-size: 36px; margin-bottom: 20px; color: #333;">About <span style="color: black;">Noira</span></h2>
+      <p style="font-size: 18px; color: #666; margin-bottom: 30px;">We specialize in creating premium custom polaroids and phone accessories that help you carry your favorite memories everywhere.</p>
+      
+      <div style="background: white; padding: 20px 25px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);">
+        <h3 style="font-size: 24px; margin-bottom: 15px; color: #333;">How to Order:</h3>
+        <ol style="font-size: 17px; color: #555; line-height: 1.8; padding-left: 20px;">
+          <li>Click <strong>"Buy Now"</strong> on any product</li>
+          <li>WhatsApp will open with a pre-filled message</li>
+          <li>Send the message to confirm your order</li>
+          <li>We'll contact you for customization details</li>
+        </ol>
+      </div>
+    </div>
+
+    <div style="flex: 1; min-width: 300px; text-align: center; animation: fadeInRight 1s;">
+      <img src="noira.gif" width="400" height="300" alt="About Noira" style="max-width: 100%; height: auto; border-radius: 15px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);" loading="lazy" />
+    </div>
+
+  </div>
+</section>
+
+<!-- Animation Keyframes -->
+<style>
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+</style>
+<div style="background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%); padding: 100px 20px; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; position: relative; overflow: hidden;">
+
+  <!-- Floating background elements -->
+  <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
+    <div style="position: absolute; width: 300px; height: 300px; border-radius: 50%; background: rgba(100, 210, 255, 0.08); top: 10%; left: 5%; animation: float 15s ease-in-out infinite;"></div>
+    <div style="position: absolute; width: 400px; height: 400px; border-radius: 50%; background: rgba(255, 150, 100, 0.05); bottom: 15%; right: 10%; animation: float 18s ease-in-out infinite reverse;"></div>
+  </div>
+
+  <!-- Title Section -->
+  <div style="max-width: 800px; margin: 0 auto 80px; text-align: center; position: relative;">
+    <h2 style="color: #2d3748; font-size: 2.8rem; margin: 0 0 20px; font-weight: 700; letter-spacing: -0.5px;">
+      <span style="display: inline-block; position: relative;">
+        Our Creative Team
+        <span style="position: absolute; bottom: -8px; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, #667eea, #764ba2); border-radius: 3px;"></span>
+      </span>
+    </h2>
+    <p style="color: #4a5568; font-size: 1.1rem; line-height: 1.6; max-width: 600px; margin: 0 auto;">
+      The passionate individuals crafting exceptional digital experiences with care and creativity.
+    </p>
+  </div>
+
+  <!-- Team Grid -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; max-width: 1200px; margin: 0 auto; position: relative;">
+
+    <!-- Founder Card -->
+    <div style="background: white; border-radius: 16px; padding: 30px; box-shadow: 0 15px 30px rgba(0,0,0,0.03); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; overflow: hidden;"
+         onmouseover="this.style.transform='translateY(-10px)'; this.querySelector('.hover-bg').style.opacity='1'"
+         onmouseout="this.style.transform='translateY(0)'; this.querySelector('.hover-bg').style.opacity='0'">
+      <div class="hover-bg" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%); opacity: 0; transition: opacity 0.4s ease;"></div>
+      <div style="display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; z-index: 2;">
+        <div style="width: 120px; height: 120px; border-radius: 50%; overflow: hidden; margin-bottom: 25px; border: 3px solid white; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+          <img src="saumil.png" alt="Saumil" style="width: 100%; height: 100%; object-fit: cover; object-position: center;">
+        </div>
+        <h3 style="color: #2d3748; font-size: 1.5rem; margin: 0 0 8px; font-weight: 600;">Saumil</h3>
+        <div style="color: #667eea; font-size: 0.9rem; font-weight: 500; margin-bottom: 20px;">Founder & Lead Developer</div>
+        <p style="color: #718096; font-size: 0.95rem; line-height: 1.7; margin-bottom: 25px;">
+          Visionary architect blending technical precision with creative direction to build digital foundations.
+        </p>
+        <div style="width: 100%; border-top: 1px solid #edf2f7; padding-top: 20px;">
+          <div style="display: flex; justify-content: center; gap: 30px;">
+            <div>
+              <div style="color: #a0aec0; font-size: 0.75rem; margin-bottom: 5px;">Specializes In</div>
+              <div style="color: #4a5568; font-size: 0.9rem; font-weight: 500;">System Design</div>
+            </div>
+            <div>
+              <div style="color: #a0aec0; font-size: 0.75rem; margin-bottom: 5px;">With Us Since</div>
+              <div style="color: #4a5568; font-size: 0.9rem; font-weight: 500;">2025</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Co-Founder Card -->
+    <div style="background: white; border-radius: 16px; padding: 30px; box-shadow: 0 15px 30px rgba(0,0,0,0.03); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; overflow: hidden;"
+         onmouseover="this.style.transform='translateY(-10px)'; this.querySelector('.hover-bg').style.opacity='1'"
+         onmouseout="this.style.transform='translateY(0)'; this.querySelector('.hover-bg').style.opacity='0'">
+      <div class="hover-bg" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%); opacity: 0; transition: opacity 0.4s ease;"></div>
+      <div style="display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; z-index: 2;">
+        <div style="width: 120px; height: 120px; border-radius: 50%; overflow: hidden; margin-bottom: 25px; border: 3px solid white; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+          <img src="rishabh.png" alt="Rishabh" style="width: 100%; height: 100%; object-fit: cover; object-position: center;">
+        </div>
+        <h3 style="color: #2d3748; font-size: 1.5rem; margin: 0 0 8px; font-weight: 600;">Rishabh</h3>
+        <div style="color: #667eea; font-size: 0.9rem; font-weight: 500; margin-bottom: 20px;">Co-Founder</div>
+        <p style="color: #718096; font-size: 0.95rem; line-height: 1.7; margin-bottom: 25px;">
+          Strategic thinker who transforms innovative ideas into actionable business solutions.
+        </p>
+        <div style="width: 100%; border-top: 1px solid #edf2f7; padding-top: 20px;">
+          <div style="display: flex; justify-content: center; gap: 30px;">
+            <div>
+              <div style="color: #a0aec0; font-size: 0.75rem; margin-bottom: 5px;">Specializes In</div>
+              <div style="color: #4a5568; font-size: 0.9rem; font-weight: 500;">Business Strategy</div>
+            </div>
+            <div>
+              <div style="color: #a0aec0; font-size: 0.75rem; margin-bottom: 5px;">With Us Since</div>
+              <div style="color: #4a5568; font-size: 0.9rem; font-weight: 500;">2025</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Operations Card -->
+    <div style="background: white; border-radius: 16px; padding: 30px; box-shadow: 0 15px 30px rgba(0,0,0,0.03); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; overflow: hidden;"
+         onmouseover="this.style.transform='translateY(-10px)'; this.querySelector('.hover-bg').style.opacity='1'"
+         onmouseout="this.style.transform='translateY(0)'; this.querySelector('.hover-bg').style.opacity='0'">
+      <div class="hover-bg" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%); opacity: 0; transition: opacity 0.4s ease;"></div>
+      <div style="display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; z-index: 2;">
+        <div style="width: 120px; height: 120px; border-radius: 50%; overflow: hidden; margin-bottom: 25px; border: 3px solid white; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+          <img src="pratham.jpg" alt="Pratham" style="width: 100%; height: 100%; object-fit: cover; object-position: center;">
+        </div>
+        <h3 style="color: #2d3748; font-size: 1.5rem; margin: 0 0 8px; font-weight: 600;">Pratham</h3>
+        <div style="color: #667eea; font-size: 0.9rem; font-weight: 500; margin-bottom: 20px;">Operations Head</div>
+        <p style="color: #718096; font-size: 0.95rem; line-height: 1.7; margin-bottom: 25px;">
+          Ensures seamless execution and operational excellence across all our projects.
+        </p>
+        <div style="width: 100%; border-top: 1px solid #edf2f7; padding-top: 20px;">
+          <div style="display: flex; justify-content: center; gap: 30px;">
+            <div>
+              <div style="color: #a0aec0; font-size: 0.75rem; margin-bottom: 5px;">Specializes In</div>
+              <div style="color: #4a5568; font-size: 0.9rem; font-weight: 500;">Process Optimization</div>
+            </div>
+            <div>
+              <div style="color: #a0aec0; font-size: 0.75rem; margin-bottom: 5px;">With Us Since</div>
+              <div style="color: #4a5568; font-size: 0.9rem; font-weight: 500;">2025</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Investor Card -->
+    <div style="background: white; border-radius: 16px; padding: 30px; box-shadow: 0 15px 30px rgba(0,0,0,0.03); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; overflow: hidden;"
+         onmouseover="this.style.transform='translateY(-10px)'; this.querySelector('.hover-bg').style.opacity='1'"
+         onmouseout="this.style.transform='translateY(0)'; this.querySelector('.hover-bg').style.opacity='0'">
+      <div class="hover-bg" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%); opacity: 0; transition: opacity 0.4s ease;"></div>
+      <div style="display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; z-index: 2;">
+        <div style="width: 120px; height: 120px; border-radius: 50%; overflow: hidden; margin-bottom: 25px; border: 3px solid white; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+          <img src="akshar.png" alt="Akshar Brahmbhatt" style="width: 100%; height: 100%; object-fit: cover; object-position: center;">
+        </div>
+        <h3 style="color: #2d3748; font-size: 1.5rem; margin: 0 0 8px; font-weight: 600;">Akshar Brahmbhatt</h3>
+        <div style="color: #667eea; font-size: 0.9rem; font-weight: 500; margin-bottom: 20px;">Investor</div>
+        <p style="color: #718096; font-size: 0.95rem; line-height: 1.7; margin-bottom: 25px;">
+          Provides strategic capital and guidance to help scale our vision and capabilities.
+        </p>
+        <div style="width: 100%; border-top: 1px solid #edf2f7; padding-top: 20px;">
+          <div style="display: flex; justify-content: center; gap: 30px;">
+            <div>
+              <div style="color: #a0aec0; font-size: 0.75rem; margin-bottom: 5px;">Specializes In</div>
+              <div style="color: #4a5568; font-size: 0.9rem; font-weight: 500;">Growth Strategy</div>
+            </div>
+            <div>
+              <div style="color: #a0aec0; font-size: 0.75rem; margin-bottom: 5px;">With Us Since</div>
+              <div style="color: #4a5568; font-size: 0.9rem; font-weight: 500;">2025</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Contact Section -->
+<section id="contact" style="padding: 100px 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; position: relative; overflow: hidden;">
+  <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: url('https://images.unsplash.com/photo-1518655048521-f130df041f66?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover; opacity: 0.1;"></div>
+  
+  <div style="max-width: 800px; margin: 0 auto; position: relative; z-index: 2; text-align: center;">
+    <h2 style="font-size: 2.5rem; margin: 0 0 20px; font-weight: 700; letter-spacing: -0.5px;">Let's Create Together</h2>
+    <p style="font-size: 1.1rem; line-height: 1.7; max-width: 600px; margin: 0 auto 40px; opacity: 0.9;">
+      Reach out to discuss potential collaborations or learn more about our work.
+    </p>
+    
+    <div style="display: flex; justify-content: center; gap: 30px; flex-wrap: wrap;">
+      <a href="https://wa.me/+919016144228" target="_blank" style="text-decoration: none;">
+        <div style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border-radius: 12px; padding: 20px 30px; display: flex; align-items: center; transition: all 0.3s ease; border: 1px solid rgba(255,255,255,0.2);"
+             onmouseover="this.style.background='rgba(255,255,255,0.2)'; this.style.transform='translateY(-3px)'"
+             onmouseout="this.style.background='rgba(255,255,255,0.1)'; this.style.transform='translateY(0)'">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="white" style="margin-right: 12px;">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-6.29-12.44c-5.297 0-9.588 4.29-9.588 9.586 0 2.135.709 4.111 1.901 5.698L2.072 22l3.281-.86c1.57.86 3.384 1.35 5.298 1.35 5.297 0 9.589-4.29 9.589-9.587 0-5.297-4.292-9.587-9.589-9.587"/>
+          </svg>
+          <div>
+            <div style="font-size: 0.8rem; opacity: 0.8; margin-bottom: 2px;">Message Us</div>
+            <div style="font-weight: 500;">WhatsApp</div>
+          </div>
+        </div>
+      </a>
+      
+      <a href="https://www.instagram.com/noira.verse" target="_blank" style="text-decoration: none;">
+        <div style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border-radius: 12px; padding: 20px 30px; display: flex; align-items: center; transition: all 0.3s ease; border: 1px solid rgba(255,255,255,0.2);"
+             onmouseover="this.style.background='rgba(255,255,255,0.2)'; this.style.transform='translateY(-3px)'"
+             onmouseout="this.style.background='rgba(255,255,255,0.1)'; this.style.transform='translateY(0)'">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="white" style="margin-right: 12px;">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+          </svg>
+          <div>
+            <div style="font-size: 0.8rem; opacity: 0.8; margin-bottom: 2px;">Follow Us</div>
+            <div style="font-weight: 500;">Instagram</div>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Animation -->
+<style>
+  @keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+  }
+  
+  /* Smooth fade-in for cards */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  /* Apply animations */
+  .team-card {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+  
+  .team-card:nth-child(1) { animation-delay: 0.1s; }
+  .team-card:nth-child(2) { animation-delay: 0.3s; }
+  .team-card:nth-child(3) { animation-delay: 0.5s; }
+  .team-card:nth-child(4) { animation-delay: 0.7s; }
+  
+  /* Subtle pulse for contact CTA */
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+    100% { transform: scale(1); }
+  }
+  
+  .contact-cta:hover {
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+</style>
+
+<!-- Adding Hover Effect -->
+<style>
+  #social-links a:hover {
+    transform: scale(1.1);
+  }
+  #social-links div:hover {
+    transform: scale(1.1);
+  }
+</style>
+
+
+<footer style="background: radial-gradient(circle at 75% 30%, rgba(20, 20, 30, 0.95) 0%, rgba(10, 5, 15, 0.98) 100%); color: #fff; padding: 120px 20px; text-align: center; font-family: 'Montserrat', 'Arial', sans-serif; position: relative; overflow: hidden; border-top: 1px solid rgba(255, 153, 51, 0.3);">
+  <!-- Animated Particle Background -->
+  <div class="particles" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0;"></div>
+  
+  <!-- 3D Floating Logo Effect -->
+  <div style="max-width: 1200px; margin: 0 auto; padding: 40px; position: relative; z-index: 10;">
+    <!-- Holographic Logo with Parallax -->
+    <div class="holographic-logo" style="font-size: 5rem; font-weight: 800; color: transparent; margin-bottom: 60px; letter-spacing: 4px; text-transform: uppercase; position: relative; perspective: 1000px;">
+      <span style="background: linear-gradient(135deg, #ff9933 0%, #ff6600 25%, #ffffff 50%, #ff9933 75%, #ff6600 100%); -webkit-background-clip: text; background-clip: text; background-size: 200% 200%; animation: hologram 8s linear infinite; display: inline-block; transform-style: preserve-3d; text-shadow: 0 0 15px rgba(255, 153, 51, 0.7);">NOIRA</span>
+      <div class="logo-reflection" style="position: absolute; bottom: -40px; left: 50%; transform: translateX(-50%) rotateX(70deg) scaleY(0.4); opacity: 0.3; filter: blur(8px); width: 100%; height: 100%; background: linear-gradient(to top, rgba(255,255,255,0.1) 0%, transparent 80%);"></div>
+    </div>
+
+    <!-- Animated Tagline with Typing Effect -->
+    <div class="typing-tagline" style="font-size: 1.8rem; color: rgba(255,255,255,0.9); margin-bottom: 60px; font-weight: 300; min-height: 60px; position: relative;">
+      <p style="border-right: 2px solid rgba(255,153,51,0.7); animation: blink 0.7s infinite; display: inline-block; padding-right: 5px;">"Where Memories are stored wholeheartedly "</p>
+    </div>
+
+    <!-- Diamond Accent Divider -->
+    <div style="width: 100px; height: 4px; background: linear-gradient(90deg, transparent, #ff9933, transparent); margin: 0 auto 60px; position: relative;">
+      <div style="position: absolute; top: -8px; left: 50%; transform: translateX(-50%); width: 20px; height: 20px; background: #ff9933; clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);"></div>
+    </div>
+
+    <!-- Interactive Social Links with Holographic Effect -->
+    <div class="social-hologram" style="display: flex; justify-content: center; gap: 40px; margin-bottom: 80px;">
+      <a href="https://instagram.com/noira.verse" class="hologram-button" style="width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255,153,51,0.3); position: relative; overflow: hidden; transition: all 0.5s ease;">
+        <span style="position: relative; z-index: 2; font-size: 1.8rem;">📸</span>
+        <div class="hologram-overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at center, rgba(255,153,51,0.3) 0%, transparent 70%); opacity: 0; transition: opacity 0.3s ease;"></div>
+      </a>
+    </div>
+
+    <!-- Micro-Interaction Copyright with Floating Effect -->
+    <div class="floating-copyright" style="font-size: 1rem; color: rgba(255,255,255,0.6); letter-spacing: 2px; margin-top: 60px; position: relative; transition: transform 0.5s ease;">
+      <p>© <span class="current-year">2025</span> NOIRA. ALL RIGHTS RESERVED.</p>
+      <div style="width: 100%; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,153,51,0.2), transparent); margin-top: 20px;"></div>
+    </div>
+
+    <!-- Hidden Easter Egg (appears on hover) -->
+    <div class="easter-egg" style="position: absolute; bottom: 20px; right: 20px; opacity: 0; transition: opacity 0.5s ease;">
+      <span style="font-size: 0.8rem; color: rgba(255,153,51,0.5);">Crafted with stardust</span>
+    </div>
+  </div>
+
+  <!-- Floating Micro-Diamonds -->
+  <div class="micro-diamonds" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1;"></div>
+</footer>
+
+<!-- Advanced CSS Animations -->
+<style>
+  @keyframes hologram {
+    0% { background-position: 0% 50%; filter: hue-rotate(0deg); }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; filter: hue-rotate(360deg); }
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+  
+  @keyframes blink {
+    0%, 100% { border-color: rgba(255,153,51,0.7); }
+    50% { border-color: transparent; }
+  }
+  
+  @keyframes diamond-sparkle {
+    0% { opacity: 0; transform: scale(0.5); }
+    50% { opacity: 1; }
+    100% { opacity: 0; transform: scale(1.5); }
+  }
+  
+  /* Particle JS Simulation */
+  .particles {
+    background: radial-gradient(ellipse at bottom, rgba(10,5,15,0.9) 0%, rgba(0,0,0,1) 100%);
+  }
+  
+  /* Interactive Elements */
+  .hologram-button:hover {
+    transform: translateY(-5px) scale(1.1);
+    box-shadow: 0 10px 30px rgba(255, 153, 51, 0.4);
+  }
+  
+  .hologram-button:hover .hologram-overlay {
+    opacity: 1;
+  }
+  
+  .floating-copyright:hover {
+    transform: translateY(-10px);
+  }
+  
+  footer:hover .easter-egg {
+    opacity: 1;
+  }
+  
+  /* Micro-diamonds creation */
+</style>
+
+<!-- Include Particle.js for advanced background -->
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+<script>
+  // Initialize particles.js
+  particlesJS('particles', {
+    "particles": {
+      "number": { "value": 80, "density": { "enable": true, "value_area": 800 } },
+      "color": { "value": "#ff9933" },
+      "shape": { "type": "circle" },
+      "opacity": { "value": 0.5, "random": true },
+      "size": { "value": 3, "random": true },
+      "line_linked": { "enable": true, "distance": 150, "color": "#ff9933", "opacity": 0.2, "width": 1 },
+      "move": { "enable": true, "speed": 2, "direction": "none", "random": true, "straight": false, "out_mode": "out" }
+    },
+    "interactivity": {
+      "detect_on": "canvas",
+      "events": {
+        "onhover": { "enable": true, "mode": "repulse" },
+        "onclick": { "enable": true, "mode": "push" }
+      }
+    }
+  });
+</script>
+<!-- Login/Signup Modal -->
+<div id="auth-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 2000; justify-content: center; align-items: center;">
+  <div style="background: white; padding: 40px; border-radius: 15px; width: 90%; max-width: 500px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+    <div style="display: flex; justify-content: space-between; margin-bottom: 30px;">
+      <button id="login-tab" style="flex: 1; padding: 15px; background: var(--gold); color: white; border: none; font-weight: 600; cursor: pointer;">Login</button>
+      <button id="signup-tab" style="flex: 1; padding: 15px; background: #eee; color: var(--black); border: none; font-weight: 600; cursor: pointer;">Sign Up</button>
+    </div>
+    
+    <!-- Login Form -->
+    <div id="login-form">
+      <div style="margin-bottom: 20px;">
+        <label style="display: block; margin-bottom: 8px; font-weight: 500;">Email</label>
+        <input type="email" id="login-email" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+      </div>
+      <div style="margin-bottom: 25px;">
+        <label style="display: block; margin-bottom: 8px; font-weight: 500;">Password</label>
+        <input type="password" id="login-password" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+      </div>
+      <button id="login-btn" style="width: 100%; padding: 15px; background: var(--gold); color: white; border: none; border-radius: 5px; font-weight: 600; cursor: pointer;">Login</button>
+    </div>
+    
+    <!-- Signup Form -->
+    <div id="signup-form" style="display: none;">
+      <div style="margin-bottom: 15px;">
+        <label style="display: block; margin-bottom: 8px; font-weight: 500;">Full Name</label>
+        <input type="text" id="signup-name" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+      </div>
+      <div style="margin-bottom: 15px;">
+        <label style="display: block; margin-bottom: 8px; font-weight: 500;">Email</label>
+        <input type="email" id="signup-email" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+      </div>
+      <div style="margin-bottom: 15px;">
+        <label style="display: block; margin-bottom: 8px; font-weight: 500;">Phone Number</label>
+        <input type="tel" id="signup-phone" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+      </div>
+      <div style="margin-bottom: 25px;">
+        <label style="display: block; margin-bottom: 8px; font-weight: 500;">Password</label>
+        <input type="password" id="signup-password" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+      </div>
+      <button id="signup-btn" style="width: 100%; padding: 15px; background: var(--gold); color: white; border: none; border-radius: 5px; font-weight: 600; cursor: pointer;">Create Account</button>
+    </div>
+    
+    <button id="close-auth-modal" style="position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 20px; cursor: pointer;">×</button>
+  </div>
+</div>
+
+<!-- Login Button in Header -->
+<script>
+  // Add login button to header
+  document.addEventListener('DOMContentLoaded', function() {
+    const headerContainer = document.querySelector('.header-container');
+    const loginBtn = document.createElement('button');
+    loginBtn.id = 'login-btn-header';
+    loginBtn.innerHTML = '<i class="fas fa-user"></i> Login';
+    loginBtn.style.marginLeft = 'auto';
+    loginBtn.style.padding = '10px 20px';
+    loginBtn.style.border = '1px solid var(--gold)';
+    loginBtn.style.borderRadius = '50px';
+    loginBtn.style.cursor = 'pointer';
+    loginBtn.style.transition = 'var(--transition)';
+    loginBtn.style.backgroundColor = 'transparent';
+    
+    loginBtn.addEventListener('mouseover', function() {
+      this.style.backgroundColor = 'var(--gold)';
+      this.style.color = 'white';
+    });
+    
+    loginBtn.addEventListener('mouseout', function() {
+      this.style.backgroundColor = 'transparent';
+      this.style.color = 'inherit';
+    });
+    
+    headerContainer.appendChild(loginBtn);
+    
+    // Auth modal functionality
+    const authModal = document.getElementById('auth-modal');
+    const loginTab = document.getElementById('login-tab');
+    const signupTab = document.getElementById('signup-tab');
+    const loginForm = document.getElementById('login-form');
+    const signupForm = document.getElementById('signup-form');
+    const closeBtn = document.getElementById('close-auth-modal');
+    
+    // Show modal when login button is clicked
+    document.getElementById('login-btn-header').addEventListener('click', function() {
+      authModal.style.display = 'flex';
+    });
+    
+    // Close modal
+    closeBtn.addEventListener('click', function() {
+      authModal.style.display = 'none';
+    });
+    
+    // Switch between login and signup tabs
+    loginTab.addEventListener('click', function() {
+      loginTab.style.background = 'var(--gold)';
+      loginTab.style.color = 'white';
+      signupTab.style.background = '#eee';
+      signupTab.style.color = 'var(--black)';
+      loginForm.style.display = 'block';
+      signupForm.style.display = 'none';
+    });
+    
+    signupTab.addEventListener('click', function() {
+      signupTab.style.background = 'var(--gold)';
+      signupTab.style.color = 'white';
+      loginTab.style.background = '#eee';
+      loginTab.style.color = 'var(--black)';
+      signupForm.style.display = 'block';
+      loginForm.style.display = 'none';
+    });
+    
+    // User data storage
+    let users = JSON.parse(localStorage.getItem('noira_users')) || [];
+    
+    // Signup functionality
+    document.getElementById('signup-btn').addEventListener('click', function() {
+      const name = document.getElementById('signup-name').value;
+      const email = document.getElementById('signup-email').value;
+      const phone = document.getElementById('signup-phone').value;
+      const password = document.getElementById('signup-password').value;
+      
+      if (!name || !email || !phone || !password) {
+        alert('Please fill all fields');
+        return;
+      }
+      
+      // Check if user already exists
+      if (users.some(user => user.email === email)) {
+        alert('Email already registered');
+        return;
+      }
+      
+      // Add new user
+      users.push({
+        name,
+        email,
+        phone,
+        password,
+        orders: []
+      });
+      
+      localStorage.setItem('noira_users', JSON.stringify(users));
+      alert('Account created successfully! Please login.');
+      loginTab.click();
+    });
+    
+    // Login functionality
+    document.getElementById('login-btn').addEventListener('click', function() {
+      const email = document.getElementById('login-email').value;
+      const password = document.getElementById('login-password').value;
+      
+      const user = users.find(user => user.email === email && user.password === password);
+      
+      if (user) {
+        localStorage.setItem('noira_current_user', JSON.stringify(user));
+        authModal.style.display = 'none';
+        updateHeaderForLoggedInUser(user);
+        alert('Login successful!');
+      } else {
+        alert('Invalid email or password');
+      }
+    });
+    
+    // Check if user is already logged in
+    const currentUser = JSON.parse(localStorage.getItem('noira_current_user'));
+    if (currentUser) {
+      updateHeaderForLoggedInUser(currentUser);
+    }
+    
+    function updateHeaderForLoggedInUser(user) {
+      const loginBtn = document.getElementById('login-btn-header');
+      loginBtn.innerHTML = `<i class="fas fa-user"></i> ${user.name.split(' ')[0]}`;
+      loginBtn.style.cursor = 'default';
+      
+      // Add logout functionality
+      loginBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        
+        const dropdown = document.createElement('div');
+        dropdown.style.position = 'absolute';
+        dropdown.style.top = '60px';
+        dropdown.style.right = '20px';
+        dropdown.style.backgroundColor = 'white';
+        dropdown.style.borderRadius = '8px';
+        dropdown.style.boxShadow = '0 5px 15px rgba(0,0,0,0.1)';
+        dropdown.style.padding = '10px 0';
+        dropdown.style.zIndex = '1000';
+        dropdown.style.minWidth = '150px';
+        
+        const logoutBtn = document.createElement('button');
+        logoutBtn.textContent = 'Logout';
+        logoutBtn.style.width = '100%';
+        logoutBtn.style.padding = '10px';
+        logoutBtn.style.textAlign = 'left';
+        logoutBtn.style.background = 'none';
+        logoutBtn.style.border = 'none';
+        logoutBtn.style.cursor = 'pointer';
+        
+        logoutBtn.addEventListener('click', function() {
+          localStorage.removeItem('noira_current_user');
+          location.reload();
+        });
+        
+        dropdown.appendChild(logoutBtn);
+        document.body.appendChild(dropdown);
+        
+        // Remove dropdown when clicking elsewhere
+        setTimeout(() => {
+          const clickHandler = function(e) {
+            if (!dropdown.contains(e.target) ){
+              dropdown.remove();
+              document.removeEventListener('click', clickHandler);
+            }
+          };
+          document.addEventListener('click', clickHandler);
+        }, 0);
+      });
+    }
+  });
+</script>
+</body>
+</html>

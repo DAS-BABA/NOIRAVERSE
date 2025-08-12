@@ -1,0 +1,36 @@
+{
+  "cards": [
+    {
+      "cardNumber": "0000 0000 0000 0001",
+      "name": "Saumil",
+      "role": "Founder",
+      "joiningDate": "March 2025",
+      "balance": 9999999999,
+      "cardClass": "black-theme"
+    },
+    {
+      "cardNumber": "0000 0000 0000 0003",
+      "name": "Pratham Solanki",
+      "role": "Managing Director",
+      "joiningDate": "April 2025",
+      "balance": 50,
+      "cardClass": "gold-theme"
+    },
+    {
+      "cardNumber": "0000 0000 0000 0002",
+      "name": "Krishna",
+      "role": "SUSPENSION IN PROCESS",
+      "joiningDate": "14 May 2025",
+      "balance": 100,
+      "cardClass": "red-theme"
+    },
+    {
+      "cardNumber": "0000 0000 0000 0000",
+      "name": "Rishabh",
+      "role": "VIP/Founder",
+      "joiningDate": "March 2025",
+      "balance": 9999999999,
+      "cardClass": "black-theme"
+    }
+  ]
+}

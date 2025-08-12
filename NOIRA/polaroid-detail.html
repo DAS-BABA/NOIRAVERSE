@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Custom Polaroid | NOIRA</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@400;700&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="logo.png" type="image/png">
+  <style>
+    :root {
+      --primary: #ff0055;
+      --secondary: #00a2ff;
+      --accent: #ffcc00;
+      --bg: #f8f8f8;
+      --text: #1a1a1a;
+      --card: #ffffff;
+      --nav: rgba(255,255,255,0.9);
+    }
+    .dark {
+      --primary: #ff3366;
+      --secondary: #00ccff;
+      --accent: #ffdd33;
+      --bg: #121212;
+      --text: #f0f0f0;
+      --card: #1e1e1e;
+      --nav: rgba(30,30,30,0.9);
+    }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      transition: all 0.3s ease;
+    }
+    .order-main {
+      display: flex;
+      flex-direction: row;
+      gap: 3rem;
+      max-width: 1000px;
+      margin: 3.5rem auto 0 auto;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    .order-card {
+      background: var(--card);
+      color: var(--text);
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      border: 1px solid rgba(255,255,255,0.1);
+      max-width: 420px;
+      width: 100%;
+      padding: 2.5rem 2rem 2rem 2rem;
+      margin: 0;
+    }
+    .order-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: var(--primary);
+      letter-spacing: 1px;
+    }
+    .order-label {
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 0.2rem;
+      display: block;
+      font-size: 1.08rem;
+    }
+    .order-input, .order-select, .order-textarea {
+      width: 100%;
+      border-radius: 10px;
+      border: 1.5px solid var(--accent);
+      padding: 0.7rem 1rem;
+      font-size: 1.08rem;
+      background: rgba(255,255,255,0.7);
+      color: var(--text);
+      margin-bottom: 0.5rem;
+      transition: border 0.2s, box-shadow 0.2s;
+    }
+    .order-input:focus, .order-select:focus, .order-textarea:focus {
+      border: 2px solid var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+    .order-textarea {
+      background: rgba(255,255,255,0.9);
+      border: 2px solid var(--accent);
+      min-height: 80px;
+      resize: vertical;
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.5;
+      padding: 1rem 1.2rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05), inset 0 1px 3px rgba(0,0,0,0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    .order-textarea::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+      opacity: 0.8;
+    }
+    .order-textarea:focus {
+      background: rgba(255,255,255,0.95);
+      border-color: var(--primary);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1), 0 0 0 3px rgba(255,0,85,0.1), inset 0 1px 3px rgba(0,0,0,0.1);
+      transform: translateY(-1px);
+    }
+    .dark .order-textarea {
+      background: rgba(30,30,30,0.9);
+      border-color: var(--accent);
+    }
+    .dark .order-textarea:focus {
+      background: rgba(30,30,30,0.95);
+      border-color: var(--primary);
+    }
+    .order-textarea::placeholder {
+      color: var(--primary);
+      opacity: 0.7;
+      font-style: italic;
+      font-weight: 500;
+    }
+    .order-select option {
+      background: var(--card);
+      color: var(--text);
+      padding: 0.5rem;
+    }
+    .dark .order-select option {
+      background: #1e1e1e;
+      color: #f0f0f0;
+    }
+    .order-select {
+      background: var(--card);
+      color: var(--text);
+    }
+    .dark .order-select {
+      background: #1e1e1e;
+      color: #f0f0f0;
+    }
+    .fancy-upload-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+      background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.15rem;
+      border: none;
+      border-radius: 999px;
+      padding: 1.1rem 2.2rem;
+      margin: 0 auto 0.7rem auto;
+      box-shadow: 0 4px 18px #ffcc0033;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+      outline: none;
+    }
+    .fancy-upload-btn:hover, .fancy-upload-btn:focus {
+      filter: brightness(1.1);
+      box-shadow: 0 8px 32px #ffcc00aa;
+      transform: translateY(-2px) scale(1.03);
+    }
+    .fancy-upload-btn i {
+      font-size: 1.3em;
+      animation: bounceUpload 1.5s infinite alternate;
+    }
+    @keyframes bounceUpload {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-6px); }
+    }
+    .drag-drop-area {
+      border: 2.5px dashed var(--primary);
+      border-radius: 18px;
+      background: rgba(255,255,255,0.7);
+      color: var(--primary);
+      text-align: center;
+      padding: 2.2rem 1rem;
+      margin-bottom: 1.2rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      transition: background 0.2s, border-color 0.2s;
+      cursor: pointer;
+      position: relative;
+    }
+    .drag-drop-area.dragover {
+      background: rgba(0,162,255,0.12);
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+    .polaroid-preview {
+      background: #fff !important;
+      border-radius: 0;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      border: 1px solid rgba(255,255,255,0.1);
+      position: relative;
+      margin: 0 auto 1.5rem auto;
+      width: auto;
+      height: auto;
+      min-width: 200px;
+      min-height: 250px;
+      max-width: 300px;
+      max-height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      overflow: hidden;
+    }
+    .polaroid-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 0;
+    }
+    .polaroid-preview canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .progress-bar {
+      height: 10px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 5px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .dark .progress-bar {
+      background: rgba(30,30,30,0.2);
+    }
+    @media (max-width: 900px) {
+      .order-main {
+        flex-direction: column;
+        gap: 2.5rem;
+        max-width: 98vw;
+        padding: 0 0.5rem;
+      }
+      .order-card {
+        max-width: 100vw;
+        width: 100%;
+      }
+      .polaroid-preview {
+        width: 90vw;
+        max-width: 320px;
+        height: 220px;
+      }
+    }
+    @media (max-width: 600px) {
+      .order-main {
+        flex-direction: column;
+        gap: 1.5rem;
+        max-width: 100vw;
+        padding: 0 0.2rem;
+      }
+      .polaroid-preview {
+        order: -1;
+        width: 98vw;
+        max-width: 98vw;
+        height: 220px;
+        margin-bottom: 1.2rem;
+      }
+      .order-card {
+        padding: 1.2rem 0.7rem 1.2rem 0.7rem;
+      }
+      .fancy-upload-btn {
+        width: 100%;
+        padding: 1rem 0;
+        font-size: 1rem;
+      }
+      .drag-drop-area {
+        padding: 1.2rem 0.5rem;
+        font-size: 1rem;
+      }
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #ff0055 0%, #ff3366 25%, #00a2ff 50%, #00ccff 75%, #ffcc00 100%);
+      color: white;
+      border: none;
+      padding: 16px 40px;
+      border-radius: 999px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 1.2rem;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: 
+        0 8px 32px rgba(255,0,85,0.4),
+        0 0 0 1px rgba(255,255,255,0.2),
+        inset 0 1px 0 rgba(255,255,255,0.3);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+      animation: buttonGlow 2s ease-in-out infinite alternate;
+    }
+    
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+      transition: left 0.6s;
+    }
+    
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-6px) scale(1.05);
+      box-shadow: 
+        0 20px 60px rgba(255,0,85,0.6),
+        0 0 0 2px rgba(255,255,255,0.3),
+        inset 0 1px 0 rgba(255,255,255,0.4);
+      background: linear-gradient(135deg, #ff3366 0%, #ff0055 25%, #00ccff 50%, #00a2ff 75%, #ffdd33 100%);
+      letter-spacing: 3px;
+    }
+    
+    .btn-primary:hover::before {
+      left: 100%;
+    }
+    
+    .btn-primary:hover::after {
+      opacity: 1;
+    }
+    
+    .btn-primary:active {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 
+        0 10px 40px rgba(255,0,85,0.5),
+        0 0 0 1px rgba(255,255,255,0.2);
+    }
+    
+    @keyframes buttonGlow {
+      0% {
+        box-shadow: 
+          0 8px 32px rgba(255,0,85,0.4),
+          0 0 0 1px rgba(255,255,255,0.2),
+          inset 0 1px 0 rgba(255,255,255,0.3);
+      }
+      100% {
+        box-shadow: 
+          0 8px 32px rgba(255,0,85,0.6),
+          0 0 20px rgba(255,204,0,0.3),
+          0 0 0 1px rgba(255,255,255,0.2),
+          inset 0 1px 0 rgba(255,255,255,0.3);
+      }
+    }
+    
+    .btn-primary:focus {
+      outline: none;
+      animation: buttonPulse 0.6s ease-out;
+    }
+    
+    @keyframes buttonPulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+   
+   /* Sword Battle Loading Animation */
+   .sword-loading-overlay {
+     position: fixed;
+     top: 0;
+     left: 0;
+     width: 100vw;
+     height: 100vh;
+     background: linear-gradient(135deg, #000 0%, #1a1a1a 50%, #000 100%);
+     z-index: 9999;
+     display: none;
+     justify-content: center;
+     align-items: center;
+     overflow: hidden;
+   }
+   
+   .sword-container {
+     position: relative;
+     width: 400px;
+     height: 300px;
+     display: flex;
+     justify-content: center;
+     align-items: center;
+   }
+   
+   .battle-weapon {
+     position: absolute;
+     width: 100px;
+     height: 100px;
+     object-fit: contain;
+     transform-origin: center;
+     filter: drop-shadow(0 0 20px rgba(255,215,0,0.8));
+   }
+   
+   .shield {
+     animation: shieldIdle 1s ease-in-out infinite;
+   }
+   
+   .bomb {
+     position: absolute;
+     width: 60px;
+     height: 60px;
+     object-fit: contain;
+     transform-origin: center;
+     filter: drop-shadow(0 0 15px rgba(255,0,0,0.8));
+     opacity: 0;
+   }
+   
+   .explosion {
+     position: absolute;
+     width: 200px;
+     height: 200px;
+     background: radial-gradient(circle, #ff6600 0%, #ff3300 50%, #ff0000 100%);
+     border-radius: 50%;
+     opacity: 0;
+     transform: scale(0);
+     filter: drop-shadow(0 0 30px rgba(255,0,0,0.8));
+   }
+   
+   .white-screen {
+     position: fixed;
+     top: 0;
+     left: 0;
+     width: 100vw;
+     height: 100vh;
+     background: #ffffff;
+     z-index: 10000;
+     opacity: 0;
+     pointer-events: none;
+   }
+   
+   .battle-sparks {
+     position: absolute;
+     width: 100%;
+     height: 100%;
+     pointer-events: none;
+   }
+   
+   .spark {
+     position: absolute;
+     width: 4px;
+     height: 4px;
+     background: #ffcc00;
+     border-radius: 50%;
+     animation: sparkFly 1s linear infinite;
+   }
+   
+   @keyframes shieldIdle {
+     0% { transform: scale(1) rotate(0deg); }
+     50% { transform: scale(1.05) rotate(5deg); }
+     100% { transform: scale(1) rotate(0deg); }
+   }
+   
+   @keyframes bombThrow {
+     0% { 
+       transform: translateX(-200px) translateY(-100px) rotate(0deg);
+       opacity: 1;
+     }
+     100% { 
+       transform: translateX(0px) translateY(0px) rotate(360deg);
+       opacity: 1;
+     }
+   }
+   
+   @keyframes explosion {
+     0% { 
+       transform: scale(0);
+       opacity: 0;
+     }
+     50% { 
+       transform: scale(1.5);
+       opacity: 1;
+     }
+     100% { 
+       transform: scale(3);
+       opacity: 0;
+     }
+   }
+   
+   @keyframes whiteFlash {
+     0% { opacity: 0; }
+     50% { opacity: 1; }
+     100% { opacity: 1; }
+   }
+   
+   @keyframes sparkFly {
+     0% {
+       transform: translate(0, 0) scale(1);
+       opacity: 1;
+     }
+     100% {
+       transform: translate(var(--spark-x, 100px), var(--spark-y, -100px)) scale(0);
+       opacity: 0;
+     }
+   }
+   
+   .loading-text {
+     position: absolute;
+     bottom: 20%;
+     left: 50%;
+     transform: translateX(-50%);
+     color: #ffcc00;
+     font-size: 1.5rem;
+     font-weight: bold;
+     text-shadow: 0 0 10px #ffcc00;
+     animation: textGlow 1.5s ease-in-out infinite alternate;
+   }
+   
+   @keyframes textGlow {
+     0% { text-shadow: 0 0 10px #ffcc00; }
+     100% { text-shadow: 0 0 20px #ffcc00, 0 0 30px #ffcc00; }
+   }
+  </style>
+</head>
+<body class="dark">
+  <!-- Theme Toggle Button -->
+  <div class="theme-toggle" id="themeToggle" style="position: fixed; bottom: 20px; right: 20px; z-index: 40; width: 50px; height: 50px; background: var(--primary); color: white; display: flex; justify-content: center; align-items: center; border-radius: 9999px; border: 2px solid var(--accent); box-shadow: 0 0 20px rgba(0,0,0,0.3); transition: all 0.3s ease; cursor: pointer;">
+    <i class="fas fa-moon" id="themeIcon"></i>
+  </div>
+ 
+ <!-- Sword Battle Loading Overlay -->
+ <div class="sword-loading-overlay" id="swordLoading">
+   <div class="sword-container">
+     <img src="shield.png" alt="Shield" class="battle-weapon shield">
+     <img src="bomb.png" alt="Bomb" class="bomb" id="bomb">
+     <div class="explosion" id="explosion"></div>
+     <div class="battle-sparks" id="battleSparks"></div>
+   </div>
+   <div class="loading-text">Preparing your order...</div>
+ </div>
+ 
+ <!-- White Screen for Transition -->
+ <div class="white-screen" id="whiteScreen"></div>
+  <nav class="nav-glass fixed top-0 left-0 right-0 z-50 py-4 px-6 flex justify-between items-center">
+    <div class="flex items-center mx-auto">
+      <img src="mario.png" alt="Noira Logo" class="h-12 mr-4">
+      <h1 class="text-xl font-bold pixel-font glow-text">NOIRA</h1>
+    </div>
+  </nav>
+  <main class="pt-28 pb-12 px-4">
+    <div class="order-main">
+      <div class="polaroid-preview pixel-border edition-legendary mt-4" id="polaroidPreview">
+        <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; color: #666; text-align: center; padding: 20px;">
+          <i class="fas fa-camera" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+          <p style="font-size: 1.1rem; font-weight: 600; margin: 0;">Please upload an image</p>
+          <p style="font-size: 0.9rem; opacity: 0.7; margin: 0.5rem 0 0 0;">to see your polaroid preview</p>
+        </div>
+      </div>
+      <div class="order-card">
+        <h2 class="order-title">Order Your Custom Polaroid</h2>
+        <button type="button" class="fancy-upload-btn" id="uploadBtn"><i class="fas fa-upload"></i> Upload your photo</button>
+        <input type="file" id="photoInput" accept="image/*" style="display:none;" />
+        <div class="drag-drop-area" id="dragDropArea">or drag & drop your image here</div>
+        <div class="progress-bar" id="uploadProgressBar" style="display:none;">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <form id="orderForm" class="space-y-4 mt-6">
+        <div>
+          <label class="order-label">Polaroid Size</label>
+          <select id="size" class="order-select">
+            <option value="mini">Mini</option>
+            <option value="normal">Normal</option>
+            <option value="big">Big</option>
+          </select>
+        </div>
+        <div>
+          <label class="order-label">Material</label>
+          <select id="material" class="order-select">
+            <option value="glossy">Glossy</option>
+            <option value="matte">Matte</option>
+            <option value="tough">Tough</option>
+            <option value="PVC">PVC</option>
+          </select>
+        </div>
+        <div>
+          <label class="order-label">Type</label>
+          <select id="type" class="order-select">
+            <option value="sticky">Sticky</option>
+            <option value="non-sticky">Non Sticky</option>
+          </select>
+        </div>
+        <div>
+          <label class="order-label">Special Instructions</label>
+          <textarea id="instructions" class="order-textarea" rows="2" placeholder="Any special requests?"></textarea>
+        </div>
+        <div>
+          <label class="inline-flex items-center">
+            <input type="checkbox" id="homeDelivery" class="mr-2" />
+            <span class="order-label" style="margin-bottom:0;display:inline;">Home Delivery (+₹30)</span>
+          </label>
+        </div>
+        <div id="addressField" style="display:none;">
+          <label class="order-label">Delivery Address</label>
+          <textarea id="address" class="order-textarea" rows="2" placeholder="Enter your address"></textarea>
+        </div>
+        <button type="submit" class="btn-primary w-full mt-4">Buy Now</button>
+      </form>
+      </div>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script>
+    // Theme toggle functionality
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const body = document.body;
+    themeToggle.addEventListener('click', () => {
+      body.classList.toggle('dark');
+      if (body.classList.contains('dark')) {
+        themeIcon.classList.remove('fa-moon');
+        themeIcon.classList.add('fa-sun');
+      } else {
+        themeIcon.classList.remove('fa-sun');
+        themeIcon.classList.add('fa-moon');
+      }
+    });
+    // Function to create polaroid preview with white margins
+    function createPolaroidPreview(file) {
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      const img = new Image();
+      
+      img.onload = function() {
+        // Set margins
+        const marginTop = 5;
+        const marginBottom = 40;
+        const marginLeft = 5;
+        const marginRight = 5;
+        
+        // Calculate maximum allowed dimensions
+        const maxWidth = 300;
+        const maxHeight = 400;
+        
+        // Calculate scaling if image is too large
+        let scale = 1;
+        if (img.width + marginLeft + marginRight > maxWidth) {
+          scale = (maxWidth - marginLeft - marginRight) / img.width;
+        }
+        if (img.height + marginTop + marginBottom > maxHeight) {
+          const heightScale = (maxHeight - marginTop - marginBottom) / img.height;
+          scale = Math.min(scale, heightScale);
+        }
+        
+        // Calculate final dimensions
+        const finalImageWidth = img.width * scale;
+        const finalImageHeight = img.height * scale;
+        
+        // Calculate canvas size based on image dimensions plus margins
+        canvas.width = finalImageWidth + marginLeft + marginRight;
+        canvas.height = finalImageHeight + marginTop + marginBottom;
+        
+        // Fill entire canvas with white (polaroid background)
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        
+        // Draw the image at original size with margins
+        const x = marginLeft;
+        const y = marginTop;
+        
+        ctx.drawImage(img, x, y, finalImageWidth, finalImageHeight);
+        
+        // Display the canvas
+        const previewContainer = document.getElementById('polaroidPreview');
+        previewContainer.innerHTML = '';
+        previewContainer.appendChild(canvas);
+        
+        // Adjust container size to fit the canvas
+        previewContainer.style.width = canvas.width + 'px';
+        previewContainer.style.height = canvas.height + 'px';
+      };
+      
+      img.src = URL.createObjectURL(file);
+    }
+    
+    // Fancy upload button and drag-drop logic
+    const uploadBtn = document.getElementById('uploadBtn');
+    const photoInput = document.getElementById('photoInput');
+    const dragDropArea = document.getElementById('dragDropArea');
+    let fileToUpload = null;
+    uploadBtn.addEventListener('click', () => photoInput.click());
+    photoInput.addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      fileToUpload = file;
+      if (file) {
+        createPolaroidPreview(file);
+      } else {
+        document.getElementById('polaroidPreview').innerHTML = '';
+      }
+    });
+    dragDropArea.addEventListener('dragover', function(e) {
+      e.preventDefault();
+      dragDropArea.classList.add('dragover');
+    });
+    dragDropArea.addEventListener('dragleave', function(e) {
+      e.preventDefault();
+      dragDropArea.classList.remove('dragover');
+    });
+    dragDropArea.addEventListener('drop', function(e) {
+      e.preventDefault();
+      dragDropArea.classList.remove('dragover');
+      const file = e.dataTransfer.files[0];
+      if (file && file.type.startsWith('image/')) {
+        fileToUpload = file;
+        createPolaroidPreview(file);
+      }
+    });
+    // Show address field if home delivery is checked
+    document.getElementById('homeDelivery').addEventListener('change', function() {
+      document.getElementById('addressField').style.display = this.checked ? 'block' : 'none';
+    });
+
+    // Cloudinary upload function
+    async function uploadToCloudinary(file, onProgress) {
+      const url = 'https://api.cloudinary.com/v1_1/dfb2955b0/image/upload';
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('upload_preset', 'noira_unsigned');
+      formData.append('folder', 'noira_uploads');
+      return axios.post(url, formData, {
+        onUploadProgress: function(progressEvent) {
+          if (onProgress) {
+            const percent = Math.round((progressEvent.loaded * 100) / progressEvent.total);
+            onProgress(percent);
+          }
+        }
+      });
+    }
+
+    // WhatsApp order logic
+    document.getElementById('orderForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      // Show sword battle loading animation
+      const loadingOverlay = document.getElementById('swordLoading');
+      const battleSparks = document.getElementById('battleSparks');
+      const bomb = document.getElementById('bomb');
+      const explosion = document.getElementById('explosion');
+      const whiteScreen = document.getElementById('whiteScreen');
+      loadingOverlay.style.display = 'flex';
+      
+      // Animation sequence
+      let currentStep = 0;
+      
+      function startAnimationSequence() {
+        // Step 1: Shield appears (already visible)
+        setTimeout(() => {
+          // Step 2: Bomb appears and is thrown
+          bomb.style.opacity = '1';
+          bomb.style.animation = 'bombThrow 1.5s ease-in-out forwards';
+          
+          setTimeout(() => {
+            // Step 3: Explosion
+            bomb.style.opacity = '0';
+            explosion.style.animation = 'explosion 1s ease-out forwards';
+            
+            setTimeout(() => {
+              // Step 4: White screen flash
+              whiteScreen.style.animation = 'whiteFlash 0.5s ease-in-out forwards';
+              
+              setTimeout(() => {
+                // Step 5: Redirect to WhatsApp
+                clearInterval(sparkInterval);
+                loadingOverlay.style.display = 'none';
+                whiteScreen.style.opacity = '0';
+                window.open(whatsappUrl, '_blank');
+                // Redirect to homepage after WhatsApp opens
+                setTimeout(() => {
+                  window.location.href = 'index.html';
+                }, 1000);
+              }, 500);
+            }, 1000);
+          }, 1500);
+        }, 1000);
+      }
+      
+      // Create sparks
+      function createSpark() {
+        const spark = document.createElement('div');
+        spark.className = 'spark';
+        spark.style.left = Math.random() * 100 + '%';
+        spark.style.top = Math.random() * 100 + '%';
+        spark.style.setProperty('--spark-x', (Math.random() - 0.5) * 200 + 'px');
+        spark.style.setProperty('--spark-y', (Math.random() - 0.5) * 200 + 'px');
+        battleSparks.appendChild(spark);
+        setTimeout(() => spark.remove(), 1000);
+      }
+      
+      // Generate sparks continuously
+      const sparkInterval = setInterval(createSpark, 100);
+      
+      // Validate image
+      if (!fileToUpload) {
+        alert('Please upload a photo for your polaroid.');
+        loadingOverlay.style.display = 'none';
+        clearInterval(sparkInterval);
+        return;
+      }
+      // Show progress bar
+      const progressBar = document.getElementById('uploadProgressBar');
+      const progressFill = document.getElementById('progressFill');
+      progressBar.style.display = 'block';
+      progressFill.style.width = '0%';
+      let imageUrl = '';
+      try {
+        const uploadRes = await uploadToCloudinary(fileToUpload, percent => {
+          progressFill.style.width = percent + '%';
+        });
+        imageUrl = uploadRes.data.secure_url;
+        uploadedImageUrl = imageUrl;
+      } catch (err) {
+        progressBar.style.display = 'none';
+        alert('Image upload failed. Please try again.');
+        loadingOverlay.style.display = 'none';
+        clearInterval(sparkInterval);
+        return;
+      }
+      progressBar.style.display = 'none';
+      // Collect form data
+      const size = document.getElementById('size').value;
+      const material = document.getElementById('material').value;
+      const type = document.getElementById('type').value;
+      const instructions = document.getElementById('instructions').value.trim();
+      const homeDelivery = document.getElementById('homeDelivery').checked;
+      const address = homeDelivery ? document.getElementById('address').value.trim() : '';
+      // Pricing logic (example: base price + delivery)
+      let basePrice = 0;
+      if (size === 'mini') basePrice = 49;
+      else if (size === 'normal') basePrice = 69;
+      else if (size === 'big') basePrice = 99;
+      let totalPrice = basePrice;
+      if (homeDelivery) totalPrice += 30;
+      // Compose WhatsApp message
+      let message = `*NOIRA Polaroid Order Request*%0A`;
+      message += `Polaroid Size: ${size}%0A`;
+      message += `Material: ${material}%0A`;
+      message += `Type: ${type}%0A`;
+      if (instructions) message += `Special Instructions: ${encodeURIComponent(instructions)}%0A`;
+      message += `Photo: ${imageUrl}%0A`;
+      if (homeDelivery) {
+        message += `Delivery: Home Delivery (+₹30)%0A`;
+        message += `Address: ${encodeURIComponent(address)}%0A`;
+      } else {
+        message += `Delivery: Self Pickup%0A`;
+      }
+      message += `Total Price: ₹${totalPrice}%0A`;
+      message += `%0AThank you for your order!`;
+      // WhatsApp number (replace with your business number)
+      const whatsappNumber = '919016144228';
+      const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${message}`;
+      
+      // Start the animation sequence
+      startAnimationSequence();
+    });
+  </script>
+</body>
+</html> 

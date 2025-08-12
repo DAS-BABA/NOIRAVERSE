@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOIRA Admin Panel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@400;700&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="logo.png" type="image/png">
+  <style>
+    :root {
+      --primary: #ff0055;
+      --secondary: #00a2ff;
+      --accent: #ffcc00;
+      --bg: #f8f8f8;
+      --text: #1a1a1a;
+      --card: #ffffff;
+      --nav: rgba(255,255,255,0.9);
+    }
+
+    .dark {
+      --primary: #ff3366;
+      --secondary: #00ccff;
+      --accent: #ffdd33;
+      --bg: #121212;
+      --text: #f0f0f0;
+      --card: #1e1e1e;
+      --nav: rgba(30,30,30,0.9);
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      transition: all 0.3s ease;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .pixel-font {
+      font-family: 'Press Start 2P', cursive;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 50px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(255,0,85,0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(255,0,85,0.4);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 50px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0,162,255,0.3);
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0,162,255,0.4);
+    }
+
+    .glow-text {
+      text-shadow: 0 0 10px var(--primary), 0 0 20px var(--primary);
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 5px var(--primary), 0 0 10px var(--primary);
+      }
+      to {
+        text-shadow: 0 0 15px var(--primary), 0 0 30px var(--primary);
+      }
+    }
+
+    .order-card {
+      background: var(--card);
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: all 0.3s ease;
+    }
+
+    .order-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    }
+
+    .status-badge {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .status-pending {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .status-unpaid {
+      background: #fed7aa;
+      color: #9a3412;
+    }
+
+    .status-paid {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+         .status-cancelled {
+       background: #fee2e2;
+       color: #991b1b;
+     }
+
+     .status-pending-approval {
+       background: #fef3c7;
+       color: #92400e;
+     }
+
+     .status-approved {
+       background: #d1fae5;
+       color: #065f46;
+     }
+
+     .status-rejected {
+       background: #fee2e2;
+       color: #991b1b;
+     }
+
+     .status-manufacturing {
+       background: #dbeafe;
+       color: #1e40af;
+     }
+
+     .status-manufactured {
+       background: #f0f9ff;
+       color: #0369a1;
+     }
+
+     .status-dispatched {
+       background: #fef3c7;
+       color: #92400e;
+     }
+
+     .status-delivered {
+       background: #d1fae5;
+       color: #065f46;
+     }
+
+    .action-btn {
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-paid {
+      background: #10b981;
+      color: white;
+    }
+
+    .btn-unpaid {
+      background: #f59e0b;
+      color: white;
+    }
+
+         .btn-delete {
+       background: #ef4444;
+       color: white;
+     }
+
+     .btn-view {
+       background: #3b82f6;
+       color: white;
+     }
+
+     .btn-approve {
+       background: #10b981;
+       color: white;
+     }
+
+     .btn-reject {
+       background: #f59e0b;
+       color: white;
+     }
+
+     .btn-manufacturing {
+       background: #3b82f6;
+       color: white;
+     }
+
+     .btn-manufactured {
+       background: #8b5cf6;
+       color: white;
+     }
+
+     .btn-dispatched {
+       background: #f59e0b;
+       color: white;
+     }
+
+     .btn-delivered {
+       background: #10b981;
+       color: white;
+     }
+
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .modal-content {
+      background: var(--card);
+      border-radius: 15px;
+      padding: 30px;
+      max-width: 600px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+
+    .loading {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 200px;
+    }
+
+    .spinner {
+      border: 4px solid #f3f3f3;
+      border-top: 4px solid var(--primary);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .stats-card {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      border-radius: 15px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .stats-number {
+      font-size: 2rem;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .stats-label {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body class="dark">
+  <!-- Login Screen -->
+  <div id="loginScreen" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-900 to-gray-800">
+    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-8 w-full max-w-md">
+      <div class="text-center mb-8">
+        <img src="mario.png" alt="NOIRA Logo" class="h-16 mx-auto mb-4">
+        <h1 class="text-2xl font-bold pixel-font glow-text text-primary">NOIRA ADMIN</h1>
+        <p class="text-gray-600 dark:text-gray-400 mt-2">Secure Admin Access</p>
+      </div>
+
+      <form id="adminLoginForm" class="space-y-6">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Admin Password</label>
+          <input type="password" id="adminPassword" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white" required>
+        </div>
+
+        <button type="submit" class="w-full btn-primary py-3">
+          <i class="fas fa-sign-in-alt mr-2"></i>Login to Admin Panel
+        </button>
+      </form>
+
+      <div id="loginError" class="mt-4 text-red-500 text-center hidden"></div>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard -->
+  <div id="adminDashboard" class="min-h-screen bg-gray-100 dark:bg-gray-900 hidden">
+    <!-- Header -->
+    <header class="bg-white dark:bg-gray-800 shadow-lg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center py-6">
+          <div class="flex items-center">
+            <img src="mario.png" alt="NOIRA Logo" class="h-10 mr-3">
+            <h1 class="text-xl font-bold pixel-font glow-text">NOIRA ADMIN PANEL</h1>
+          </div>
+          <div class="flex items-center space-x-4">
+            <span class="text-gray-600 dark:text-gray-400">Welcome, Admin</span>
+            <button onclick="logout()" class="btn-secondary text-sm px-4 py-2">
+              <i class="fas fa-sign-out-alt mr-2"></i>Logout
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+             <!-- Stats Cards -->
+       <div class="grid grid-cols-1 md:grid-cols-5 gap-6 mb-8">
+         <div class="stats-card">
+           <div class="stats-number" id="totalOrders">0</div>
+           <div class="stats-label">Total Orders</div>
+         </div>
+         <div class="stats-card">
+           <div class="stats-number" id="pendingApproval">0</div>
+           <div class="stats-label">Pending Approval</div>
+         </div>
+         <div class="stats-card">
+           <div class="stats-number" id="approvedOrders">0</div>
+           <div class="stats-label">Approved</div>
+         </div>
+         <div class="stats-card">
+           <div class="stats-number" id="paidOrders">0</div>
+           <div class="stats-label">Paid</div>
+         </div>
+         <div class="stats-card">
+           <div class="stats-number" id="deliveredOrders">0</div>
+           <div class="stats-label">Delivered</div>
+         </div>
+       </div>
+
+      <!-- Orders Section -->
+      <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
+        <div class="flex justify-between items-center mb-6">
+          <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Order Management</h2>
+          <div class="flex space-x-2">
+            <button onclick="refreshOrders()" class="btn-primary text-sm px-4 py-2">
+              <i class="fas fa-sync-alt mr-2"></i>Refresh
+            </button>
+            <button onclick="testFirebaseConnection()" class="bg-purple-500 hover:bg-purple-600 text-white text-sm px-4 py-2 rounded-lg transition-colors">
+              <i class="fas fa-wifi mr-2"></i>Test Firebase
+            </button>
+          </div>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loadingState" class="loading">
+          <div class="spinner"></div>
+        </div>
+
+        <!-- Orders Grid -->
+        <div id="ordersGrid" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6 hidden">
+          <!-- Orders will be loaded here -->
+        </div>
+
+        <!-- No Orders State -->
+        <div id="noOrdersState" class="text-center py-12 hidden">
+          <i class="fas fa-inbox text-6xl text-gray-400 mb-4"></i>
+          <h3 class="text-xl font-semibold text-gray-600 dark:text-gray-400 mb-2">No Orders Found</h3>
+          <p class="text-gray-500 dark:text-gray-500">Orders will appear here when customers place them.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Order Detail Modal -->
+  <div id="orderModal" class="modal">
+    <div class="modal-content">
+      <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Order Details</h2>
+        <button onclick="closeOrderModal()" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200">
+          <i class="fas fa-times text-xl"></i>
+        </button>
+      </div>
+      
+      <div id="orderModalContent">
+        <!-- Order details will be loaded here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+    import { getFirestore, collection, getDocs, doc, updateDoc, deleteDoc, onSnapshot, serverTimestamp, addDoc, query, limit } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+
+    // Firebase configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyCcKv63vSgt2OQx60NQhsxRj843qXhu1rE",
+      authDomain: "noira-f16a5.firebaseapp.com",
+      projectId: "noira-f16a5",
+      storageBucket: "noira-f16a5.firebasestorage.app",
+      messagingSenderId: "17160414048",
+      appId: "1:17160414048:web:c0a1d6d1a8f45ead67b405",
+      measurementId: "G-J90VD9G3FG"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // Admin credentials
+    const ADMIN_PASSWORD = 'ADMINKIMKBHD';
+
+    // Global variables
+    let orders = [];
+    let currentOrder = null;
+
+    // Login functionality
+    document.getElementById('adminLoginForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const password = document.getElementById('adminPassword').value;
+      const errorDiv = document.getElementById('loginError');
+      
+      if (password === ADMIN_PASSWORD) {
+        try {
+          // Successful login
+          document.getElementById('loginScreen').classList.add('hidden');
+          document.getElementById('adminDashboard').classList.remove('hidden');
+          loadOrders();
+          errorDiv.classList.add('hidden');
+        } catch (error) {
+          errorDiv.textContent = 'Login error: ' + error.message;
+          errorDiv.classList.remove('hidden');
+        }
+      } else {
+        // Failed login
+        errorDiv.textContent = 'Invalid password';
+        errorDiv.classList.remove('hidden');
+      }
+    });
+
+    // Load orders from Firebase
+    async function loadOrders() {
+      const loadingState = document.getElementById('loadingState');
+      const ordersGrid = document.getElementById('ordersGrid');
+      const noOrdersState = document.getElementById('noOrdersState');
+      
+      loadingState.classList.remove('hidden');
+      ordersGrid.classList.add('hidden');
+      noOrdersState.classList.add('hidden');
+      
+      try {
+        const ordersSnapshot = await getDocs(collection(db, 'orders'));
+        orders = [];
+        
+        ordersSnapshot.forEach((doc) => {
+          orders.push({ id: doc.id, ...doc.data() });
+        });
+        
+        // Sort orders by creation date (newest first)
+        orders.sort((a, b) => {
+          if (a.createdAt && b.createdAt) {
+            return b.createdAt.toDate() - a.createdAt.toDate();
+          }
+          return 0;
+        });
+        
+        updateStats();
+        renderOrders();
+        
+        if (orders.length === 0) {
+          noOrdersState.classList.remove('hidden');
+        } else {
+          ordersGrid.classList.remove('hidden');
+        }
+      } catch (error) {
+        console.error('Error loading orders:', error);
+        alert('Error loading orders. Please try again.');
+      } finally {
+        loadingState.classList.add('hidden');
+      }
+    }
+
+         // Update statistics
+     function updateStats() {
+       const total = orders.length;
+       const pendingApproval = orders.filter(order => order.status === 'pending_approval').length;
+       const approved = orders.filter(order => order.status === 'approved').length;
+       const paid = orders.filter(order => order.paymentStatus === 'paid').length;
+       const delivered = orders.filter(order => order.deliveryStatus === 'delivered').length;
+       
+       document.getElementById('totalOrders').textContent = total;
+       document.getElementById('pendingApproval').textContent = pendingApproval;
+       document.getElementById('approvedOrders').textContent = approved;
+       document.getElementById('paidOrders').textContent = paid;
+       document.getElementById('deliveredOrders').textContent = delivered;
+     }
+
+    // Render orders
+    function renderOrders() {
+      const ordersGrid = document.getElementById('ordersGrid');
+      ordersGrid.innerHTML = '';
+      
+      orders.forEach(order => {
+        const orderCard = createOrderCard(order);
+        ordersGrid.appendChild(orderCard);
+      });
+    }
+
+         // Create order card
+     function createOrderCard(order) {
+       const card = document.createElement('div');
+       card.className = 'order-card p-6';
+       
+       let statusClass = 'status-pending';
+       let statusText = 'Pending';
+       
+       if (order.status === 'pending_approval') {
+         statusClass = 'status-pending-approval';
+         statusText = 'Pending Approval';
+       } else if (order.status === 'approved') {
+         statusClass = 'status-approved';
+         statusText = 'Approved';
+       } else if (order.status === 'rejected') {
+         statusClass = 'status-rejected';
+         statusText = 'Rejected';
+       } else if (order.deliveryStatus === 'manufacturing') {
+         statusClass = 'status-manufacturing';
+         statusText = 'Manufacturing';
+       } else if (order.deliveryStatus === 'manufactured') {
+         statusClass = 'status-manufactured';
+         statusText = 'Manufactured';
+       } else if (order.deliveryStatus === 'dispatched') {
+         statusClass = 'status-dispatched';
+         statusText = 'Dispatched';
+       } else if (order.deliveryStatus === 'delivered') {
+         statusClass = 'status-delivered';
+         statusText = 'Delivered';
+       }
+      
+      card.innerHTML = `
+        <div class="flex justify-between items-start mb-4">
+          <div>
+            <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-1">${order.product || 'Unknown Product'}</h3>
+            <p class="text-sm text-gray-600 dark:text-gray-400">Order ID: ${order.orderId || order.id}</p>
+          </div>
+          <span class="status-badge ${statusClass}">${statusText}</span>
+        </div>
+        
+                 <div class="space-y-3 mb-4">
+           <div class="flex justify-between">
+             <span class="text-gray-600 dark:text-gray-400">Customer:</span>
+             <span class="font-medium text-gray-900 dark:text-white">${order.customerPhone || 'N/A'}</span>
+           </div>
+           <div class="flex justify-between">
+             <span class="text-gray-600 dark:text-gray-400">Amount:</span>
+             <span class="font-bold text-primary">₹${order.totalPrice || 'N/A'}</span>
+           </div>
+           <div class="flex justify-between">
+             <span class="text-gray-600 dark:text-gray-400">Payment:</span>
+             <span class="font-medium text-gray-900 dark:text-white">${order.paymentStatus || 'unpaid'}</span>
+           </div>
+           <div class="flex justify-between">
+             <span class="text-gray-600 dark:text-gray-400">Date:</span>
+             <span class="text-gray-900 dark:text-white">${order.createdAt ? new Date(order.createdAt.toDate()).toLocaleDateString() : 'N/A'}</span>
+           </div>
+         </div>
+        
+        <div class="text-sm text-gray-600 dark:text-gray-400 mb-4 line-clamp-2" title="${order.orderDetails || 'No details'}">
+          ${order.orderDetails || 'No order details available'}
+        </div>
+        
+                           <div class="flex space-x-2 flex-wrap">
+           <button onclick="viewOrder('${order.id}')" class="action-btn btn-view">
+             <i class="fas fa-eye mr-1"></i>View
+           </button>
+           
+           ${order.status === 'pending_approval' ? `
+             <button onclick="approveOrder('${order.id}')" class="action-btn btn-approve">
+               <i class="fas fa-check mr-1"></i>Approve
+             </button>
+             <button onclick="rejectOrder('${order.id}')" class="action-btn btn-reject">
+               <i class="fas fa-times mr-1"></i>Reject
+             </button>
+           ` : order.status === 'approved' ? `
+             ${order.paymentStatus === 'unpaid' ? `
+               <button onclick="markAsPaid('${order.id}')" class="action-btn btn-paid">
+                 <i class="fas fa-money-bill mr-1"></i>Mark Paid
+               </button>
+             ` : `
+               <button onclick="markAsUnpaid('${order.id}')" class="action-btn btn-unpaid">
+                 <i class="fas fa-times mr-1"></i>Mark Unpaid
+               </button>
+             `}
+             ${order.deliveryStatus === 'pending' ? `
+               <button onclick="startManufacturing('${order.id}')" class="action-btn btn-manufacturing">
+                 <i class="fas fa-cogs mr-1"></i>Start Manufacturing
+               </button>
+             ` : order.deliveryStatus === 'manufacturing' ? `
+               <button onclick="markManufactured('${order.id}')" class="action-btn btn-manufactured">
+                 <i class="fas fa-check-circle mr-1"></i>Mark Manufactured
+               </button>
+             ` : order.deliveryStatus === 'manufactured' ? `
+               <button onclick="markDispatched('${order.id}')" class="action-btn btn-dispatched">
+                 <i class="fas fa-shipping-fast mr-1"></i>Mark Dispatched
+               </button>
+             ` : order.deliveryStatus === 'dispatched' ? `
+               <button onclick="markDelivered('${order.id}')" class="action-btn btn-delivered">
+                 <i class="fas fa-home mr-1"></i>Mark Delivered
+               </button>
+             ` : ''}
+           ` : ''}
+           
+           <button onclick="deleteOrder('${order.id}')" class="action-btn btn-delete">
+             <i class="fas fa-trash mr-1"></i>Delete
+           </button>
+           
+           <!-- Quick Status Update Buttons -->
+           <div class="mt-2 pt-2 border-t border-gray-200 dark:border-gray-600">
+             <div class="text-xs text-gray-500 dark:text-gray-400 mb-2">Quick Updates:</div>
+             <div class="flex flex-wrap gap-1">
+               <button onclick="quickStatusUpdate('${order.id}', 'approved', 'status')" 
+                       class="text-xs px-2 py-1 bg-green-100 text-green-800 rounded hover:bg-green-200">
+                 Approve
+               </button>
+               <button onclick="quickStatusUpdate('${order.id}', 'rejected', 'status')" 
+                       class="text-xs px-2 py-1 bg-red-100 text-red-800 rounded hover:bg-red-200">
+                 Reject
+               </button>
+               <button onclick="quickStatusUpdate('${order.id}', 'manufacturing', 'deliveryStatus')" 
+                       class="text-xs px-2 py-1 bg-blue-100 text-blue-800 rounded hover:bg-blue-200">
+                 Start MFG
+               </button>
+               <button onclick="quickStatusUpdate('${order.id}', 'dispatched', 'deliveryStatus')" 
+                       class="text-xs px-2 py-1 bg-yellow-100 text-yellow-800 rounded hover:bg-yellow-200">
+                 Dispatch
+               </button>
+             </div>
+           </div>
+         </div>
+      `;
+      
+      return card;
+    }
+
+    // View order details
+    window.viewOrder = function(orderId) {
+      currentOrder = orders.find(order => order.id === orderId);
+      if (!currentOrder) return;
+      
+      const modalContent = document.getElementById('orderModalContent');
+      const statusClass = currentOrder.status === 'paid' ? 'status-paid' : 
+                         currentOrder.status === 'cancelled' ? 'status-cancelled' : 'status-pending';
+      
+      modalContent.innerHTML = `
+        <div class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Order Information</h3>
+              <div class="space-y-3">
+                <div class="flex justify-between">
+                  <span class="text-gray-600 dark:text-gray-400">Order ID:</span>
+                  <span class="font-medium text-gray-900 dark:text-white">${currentOrder.orderId || currentOrder.id}</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-gray-600 dark:text-gray-400">Product:</span>
+                  <span class="font-medium text-gray-900 dark:text-white">${currentOrder.product || 'N/A'}</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-gray-600 dark:text-gray-400">Amount:</span>
+                  <span class="font-bold text-primary">₹${currentOrder.totalPrice || 'N/A'}</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-gray-600 dark:text-gray-400">Status:</span>
+                  <span class="status-badge ${statusClass}">${currentOrder.status || 'pending'}</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-gray-600 dark:text-gray-400">Date:</span>
+                  <span class="text-gray-900 dark:text-white">${currentOrder.createdAt ? new Date(currentOrder.createdAt.toDate()).toLocaleString() : 'N/A'}</span>
+                </div>
+              </div>
+            </div>
+            
+            <div>
+              <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Customer Information</h3>
+              <div class="space-y-3">
+                <div class="flex justify-between">
+                  <span class="text-gray-600 dark:text-gray-400">Phone:</span>
+                  <span class="font-medium text-gray-900 dark:text-white">${currentOrder.customerPhone || 'N/A'}</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-gray-600 dark:text-gray-400">Email:</span>
+                  <span class="font-medium text-gray-900 dark:text-white">${currentOrder.customerEmail || 'N/A'}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div>
+            <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Order Details</h3>
+            <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
+              <p class="text-gray-900 dark:text-white whitespace-pre-wrap">${currentOrder.orderDetails || 'No order details available'}</p>
+            </div>
+          </div>
+          
+          ${currentOrder.imageUrl ? `
+            <div>
+              <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Product Image</h3>
+              <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
+                <img src="${currentOrder.imageUrl}" alt="Product Image" class="max-w-full h-auto rounded-lg" style="max-height: 200px;">
+              </div>
+            </div>
+          ` : ''}
+          
+          <div class="flex justify-end space-x-3 pt-4 border-t border-gray-200 dark:border-gray-600">
+            ${currentOrder.status !== 'paid' ? `
+              <button onclick="markAsPaid('${currentOrder.id}')" class="action-btn btn-paid">
+                <i class="fas fa-check mr-1"></i>Mark as Paid
+              </button>
+            ` : `
+              <button onclick="markAsUnpaid('${currentOrder.id}')" class="action-btn btn-unpaid">
+                <i class="fas fa-times mr-1"></i>Mark as Unpaid
+              </button>
+            `}
+            <button onclick="deleteOrder('${currentOrder.id}')" class="action-btn btn-delete">
+              <i class="fas fa-trash mr-1"></i>Delete Order
+            </button>
+          </div>
+        </div>
+      `;
+      
+      document.getElementById('orderModal').style.display = 'flex';
+    };
+
+    // Close order modal
+    window.closeOrderModal = function() {
+      document.getElementById('orderModal').style.display = 'none';
+      currentOrder = null;
+    };
+
+         // Approve order
+     window.approveOrder = async function(orderId) {
+       if (confirm('Approve this order?')) {
+         try {
+           const orderRef = doc(db, 'orders', orderId);
+           await updateDoc(orderRef, { 
+             status: 'approved',
+             adminApproved: true,
+             approvedAt: serverTimestamp()
+           });
+           
+           // Update local orders array
+           const orderIndex = orders.findIndex(order => order.id === orderId);
+           if (orderIndex !== -1) {
+             orders[orderIndex].status = 'approved';
+             orders[orderIndex].adminApproved = true;
+             updateStats();
+             renderOrders();
+           }
+           
+           if (currentOrder && currentOrder.id === orderId) {
+             closeOrderModal();
+           }
+           
+           alert('Order approved successfully!');
+         } catch (error) {
+           console.error('Error approving order:', error);
+           alert('Error approving order');
+         }
+       }
+     };
+
+     // Reject order
+     window.rejectOrder = async function(orderId) {
+       if (confirm('Reject this order?')) {
+         try {
+           const orderRef = doc(db, 'orders', orderId);
+           await updateDoc(orderRef, { 
+             status: 'rejected',
+             adminApproved: false,
+             rejectedAt: serverTimestamp()
+           });
+           
+           // Update local orders array
+           const orderIndex = orders.findIndex(order => order.id === orderId);
+           if (orderIndex !== -1) {
+             orders[orderIndex].status = 'rejected';
+             orders[orderIndex].adminApproved = false;
+             updateStats();
+             renderOrders();
+           }
+           
+           if (currentOrder && currentOrder.id === orderId) {
+             closeOrderModal();
+           }
+           
+           alert('Order rejected successfully!');
+         } catch (error) {
+           console.error('Error rejecting order:', error);
+           alert('Error rejecting order');
+         }
+       }
+     };
+
+     // Mark order as paid
+     window.markAsPaid = async function(orderId) {
+       if (confirm('Mark this order as paid?')) {
+         try {
+           const orderRef = doc(db, 'orders', orderId);
+           await updateDoc(orderRef, { paymentStatus: 'paid' });
+           
+           // Update local orders array
+           const orderIndex = orders.findIndex(order => order.id === orderId);
+           if (orderIndex !== -1) {
+             orders[orderIndex].paymentStatus = 'paid';
+             updateStats();
+             renderOrders();
+           }
+           
+           if (currentOrder && currentOrder.id === orderId) {
+             closeOrderModal();
+           }
+           
+           alert('Order marked as paid successfully!');
+         } catch (error) {
+           console.error('Error updating order:', error);
+           alert('Error updating order status');
+         }
+       }
+     };
+
+         // Mark order as unpaid
+     window.markAsUnpaid = async function(orderId) {
+       if (confirm('Mark this order as unpaid?')) {
+         try {
+           const orderRef = doc(db, 'orders', orderId);
+           await updateDoc(orderRef, { paymentStatus: 'unpaid' });
+           
+           // Update local orders array
+           const orderIndex = orders.findIndex(order => order.id === orderId);
+           if (orderIndex !== -1) {
+             orders[orderIndex].paymentStatus = 'unpaid';
+             updateStats();
+             renderOrders();
+           }
+           
+           if (currentOrder && currentOrder.id === orderId) {
+             closeOrderModal();
+           }
+           
+           alert('Order marked as unpaid successfully!');
+         } catch (error) {
+           console.error('Error updating order:', error);
+           alert('Error updating order status');
+         }
+       }
+     };
+
+     // Start manufacturing
+     window.startManufacturing = async function(orderId) {
+       if (confirm('Start manufacturing this order?')) {
+         try {
+           const orderRef = doc(db, 'orders', orderId);
+           await updateDoc(orderRef, { 
+             deliveryStatus: 'manufacturing',
+             manufacturingStartedAt: serverTimestamp()
+           });
+           
+           // Update local orders array
+           const orderIndex = orders.findIndex(order => order.id === orderId);
+           if (orderIndex !== -1) {
+             orders[orderIndex].deliveryStatus = 'manufacturing';
+             updateStats();
+             renderOrders();
+           }
+           
+           if (currentOrder && currentOrder.id === orderId) {
+             closeOrderModal();
+           }
+           
+           alert('Manufacturing started successfully!');
+         } catch (error) {
+           console.error('Error updating order:', error);
+           alert('Error updating order status');
+         }
+       }
+     };
+
+     // Mark as manufactured
+     window.markManufactured = async function(orderId) {
+       if (confirm('Mark this order as manufactured?')) {
+         try {
+           const orderRef = doc(db, 'orders', orderId);
+           await updateDoc(orderRef, { 
+             deliveryStatus: 'manufactured',
+             manufacturedAt: serverTimestamp()
+           });
+           
+           // Update local orders array
+           const orderIndex = orders.findIndex(order => order.id === orderId);
+           if (orderIndex !== -1) {
+             orders[orderIndex].deliveryStatus = 'manufactured';
+             updateStats();
+             renderOrders();
+           }
+           
+           if (currentOrder && currentOrder.id === orderId) {
+             closeOrderModal();
+           }
+           
+           alert('Order marked as manufactured successfully!');
+         } catch (error) {
+           console.error('Error updating order:', error);
+           alert('Error updating order status');
+         }
+       }
+     };
+
+     // Mark as dispatched
+     window.markDispatched = async function(orderId) {
+       if (confirm('Mark this order as dispatched?')) {
+         try {
+           const orderRef = doc(db, 'orders', orderId);
+           await updateDoc(orderRef, { 
+             deliveryStatus: 'dispatched',
+             dispatchedAt: serverTimestamp()
+           });
+           
+           // Update local orders array
+           const orderIndex = orders.findIndex(order => order.id === orderId);
+           if (orderIndex !== -1) {
+             orders[orderIndex].deliveryStatus = 'dispatched';
+             updateStats();
+             renderOrders();
+           }
+           
+           if (currentOrder && currentOrder.id === orderId) {
+             closeOrderModal();
+           }
+           
+           alert('Order marked as dispatched successfully!');
+         } catch (error) {
+           console.error('Error updating order:', error);
+           alert('Error updating order status');
+         }
+       }
+     };
+
+     // Mark as delivered
+     window.markDelivered = async function(orderId) {
+       if (confirm('Mark this order as delivered?')) {
+         try {
+           const orderRef = doc(db, 'orders', orderId);
+           await updateDoc(orderRef, { 
+             deliveryStatus: 'delivered',
+             deliveredAt: serverTimestamp()
+           });
+           
+           // Update local orders array
+           const orderIndex = orders.findIndex(order => order.id === orderId);
+           if (orderIndex !== -1) {
+             orders[orderIndex].deliveryStatus = 'delivered';
+             updateStats();
+             renderOrders();
+           }
+           
+           if (currentOrder && currentOrder.id === orderId) {
+             closeOrderModal();
+           }
+           
+           alert('Order marked as delivered successfully!');
+         } catch (error) {
+           console.error('Error updating order:', error);
+           alert('Error updating order status');
+         }
+       }
+     };
+
+    // Delete order
+    window.deleteOrder = async function(orderId) {
+      if (confirm('Are you sure you want to delete this order? This action cannot be undone.')) {
+        try {
+          const orderRef = doc(db, 'orders', orderId);
+          await deleteDoc(orderRef);
+          
+          // Remove from local orders array
+          orders = orders.filter(order => order.id !== orderId);
+          updateStats();
+          renderOrders();
+          
+          if (currentOrder && currentOrder.id === orderId) {
+            closeOrderModal();
+          }
+          
+          alert('Order deleted successfully!');
+        } catch (error) {
+          console.error('Error deleting order:', error);
+          alert('Error deleting order');
+        }
+      }
+    };
+
+    // Refresh orders
+    window.refreshOrders = function() {
+      loadOrders();
+    };
+
+    // Logout
+    window.logout = function() {
+      document.getElementById('adminDashboard').classList.add('hidden');
+      document.getElementById('loginScreen').classList.remove('hidden');
+      document.getElementById('adminPassword').value = '';
+      document.getElementById('loginError').classList.add('hidden');
+    };
+
+    // Close modal when clicking outside
+    document.getElementById('orderModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeOrderModal();
+      }
+    });
+
+    // Auto-refresh orders every 30 seconds
+    setInterval(() => {
+      if (!document.getElementById('loginScreen').classList.contains('hidden')) {
+        loadOrders();
+      }
+    }, 30000);
+
+    // Quick status update function
+    window.quickStatusUpdate = async function(orderId, newStatus, statusType = 'status') {
+      try {
+        const orderRef = doc(db, 'orders', orderId);
+        const updateData = {};
+        
+        if (statusType === 'status') {
+          updateData.status = newStatus;
+        } else if (statusType === 'paymentStatus') {
+          updateData.paymentStatus = newStatus;
+        } else if (statusType === 'deliveryStatus') {
+          updateData.deliveryStatus = newStatus;
+        }
+        
+        await updateDoc(orderRef, updateData);
+        
+        // Update local orders array
+        const orderIndex = orders.findIndex(order => order.id === orderId);
+        if (orderIndex !== -1) {
+          if (statusType === 'status') {
+            orders[orderIndex].status = newStatus;
+          } else if (statusType === 'paymentStatus') {
+            orders[orderIndex].paymentStatus = newStatus;
+          } else if (statusType === 'deliveryStatus') {
+            orders[orderIndex].deliveryStatus = newStatus;
+          }
+        }
+        
+        renderOrders();
+        updateStats();
+        
+        // Show success message
+        showNotification(`Order status updated to ${newStatus}`, 'success');
+      } catch (error) {
+        console.error('Error updating order status:', error);
+        showNotification('Error updating order status', 'error');
+      }
+    };
+
+    // Test Firebase connectivity
+    window.testFirebaseConnection = async function() {
+      try {
+        console.log('Testing Firebase connection...');
+        
+        // Test reading from Firestore
+        const testQuery = query(collection(db, 'orders'), limit(1));
+        const testSnapshot = await getDocs(testQuery);
+        console.log('✅ Firestore read test passed:', testSnapshot.size, 'documents');
+        
+        // Test writing to Firestore (create a test document)
+        const testDoc = {
+          test: true,
+          timestamp: serverTimestamp(),
+          message: 'Admin panel connectivity test'
+        };
+        
+        const testRef = await addDoc(collection(db, 'test'), testDoc);
+        console.log('✅ Firestore write test passed, document ID:', testRef.id);
+        
+        // Clean up test document
+        await deleteDoc(doc(db, 'test', testRef.id));
+        console.log('✅ Firestore delete test passed');
+        
+        showNotification('Firebase connection test passed!', 'success');
+      } catch (error) {
+        console.error('❌ Firebase connection test failed:', error);
+        showNotification('Firebase connection test failed: ' + error.message, 'error');
+      }
+    };
+
+    // Show notification
+    function showNotification(message, type = 'info') {
+      const notification = document.createElement('div');
+      notification.className = `fixed top-4 right-4 p-4 rounded-lg shadow-lg z-50 ${
+        type === 'success' ? 'bg-green-500 text-white' : 
+        type === 'error' ? 'bg-red-500 text-white' : 
+        'bg-blue-500 text-white'
+      }`;
+      notification.className += ' transform transition-all duration-300 ease-in-out';
+      notification.textContent = message;
+      
+      document.body.appendChild(notification);
+      
+      // Animate in
+      setTimeout(() => {
+        notification.style.transform = 'translateX(0)';
+      }, 100);
+      
+      setTimeout(() => {
+        notification.style.transform = 'translateX(100%)';
+        setTimeout(() => {
+          notification.remove();
+        }, 300);
+      }, 3000);
+    }
+
+    // Enhanced order status management
+    window.updateOrderProgress = async function(orderId, progressData) {
+      try {
+        const orderRef = doc(db, 'orders', orderId);
+        await updateDoc(orderRef, {
+          orderProgress: progressData,
+          lastUpdated: serverTimestamp()
+        });
+        
+        // Update local orders array
+        const orderIndex = orders.findIndex(order => order.id === orderId);
+        if (orderIndex !== -1) {
+          orders[orderIndex].orderProgress = progressData;
+          orders[orderIndex].lastUpdated = serverTimestamp();
+        }
+        
+        renderOrders();
+        showNotification('Order progress updated successfully', 'success');
+      } catch (error) {
+        console.error('Error updating order progress:', error);
+        showNotification('Error updating order progress', 'error');
+      }
+    };
+  </script>
+</body>
+</html> 

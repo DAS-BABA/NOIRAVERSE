@@ -1,0 +1,74 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Orders collection - authentication and role-based access
+    match /orders/{orderId} {
+      // Allow read if user is authenticated
+      allow read: if request.auth != null;
+      
+      // Allow create if user is authenticated (for placing orders)
+      allow create: if request.auth != null;
+      
+      // Allow update/delete only for admin users
+      allow update, delete: if request.auth != null && 
+        (request.auth.token.email == 'admin@noira.com' || 
+         request.auth.token.email == 'your-admin-email@gmail.com');
+    }
+    
+    // Users collection - users can only read/write their own data
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // Admin settings - only admin can access
+    match /admin/{document=**} {
+      allow read, write: if request.auth != null && 
+        (request.auth.token.email == 'admin@noira.com' || 
+         request.auth.token.email == 'your-admin-email@gmail.com');
+    }
+    
+    // Order status validation - ensure only valid statuses are set
+    match /orders/{orderId} {
+      // Validate order status on create/update
+      allow create: if request.auth != null && 
+        request.resource.data.status in ['unpaid', 'pending', 'paid', 'cancelled'];
+      
+      allow update: if request.auth != null && 
+        (request.auth.token.email == 'admin@noira.com' || 
+         request.auth.token.email == 'your-admin-email@gmail.com') &&
+        request.resource.data.status in ['unpaid', 'pending', 'paid', 'cancelled'];
+    }
+    
+    // Customer data protection - ensure phone numbers are valid
+    match /orders/{orderId} {
+      allow create: if request.auth != null && 
+        request.resource.data.customerPhone is string &&
+        request.resource.data.customerPhone.size() >= 10;
+    }
+    
+    // Order amount validation - ensure positive amounts
+    match /orders/{orderId} {
+      allow create: if request.auth != null && 
+        request.resource.data.totalPrice is number &&
+        request.resource.data.totalPrice > 0;
+    }
+    
+    // Timestamp validation - ensure createdAt is set
+    match /orders/{orderId} {
+      allow create: if request.auth != null && 
+        request.resource.data.createdAt is timestamp;
+    }
+    
+    // Product validation - ensure product name is provided
+    match /orders/{orderId} {
+      allow create: if request.auth != null && 
+        request.resource.data.product is string &&
+        request.resource.data.product.size() > 0;
+    }
+    
+    // Default deny all other operations
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+} 

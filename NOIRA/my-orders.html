@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Track Order - NOIRA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@400;700&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="logo.png" type="image/png">
+  <style>
+    :root {
+      --primary: #ff0055;
+      --secondary: #00a2ff;
+      --accent: #ffcc00;
+      --bg: #f8f8f8;
+      --text: #1a1a1a;
+      --card: #ffffff;
+      --nav: rgba(255,255,255,0.9);
+    }
+
+    .dark {
+      --primary: #ff3366;
+      --secondary: #00ccff;
+      --accent: #ffdd33;
+      --bg: #121212;
+      --text: #f0f0f0;
+      --card: #1e1e1e;
+      --nav: rgba(30,30,30,0.9);
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      transition: all 0.3s ease;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .pixel-font {
+      font-family: 'Press Start 2P', cursive;
+    }
+
+    .nav-glass {
+      background: var(--nav);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 50px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(255,0,85,0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(255,0,85,0.4);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 10px rgba(0,162,255,0.3);
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(0,162,255,0.4);
+    }
+
+    /* Status badge styles */
+    .status-badge {
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .status-pending {
+      background-color: #fef3c7;
+      color: #92400e;
+    }
+
+    .status-pending-approval {
+      background-color: #fef3c7;
+      color: #92400e;
+    }
+
+    .status-approved {
+      background-color: #d1fae5;
+      color: #065f46;
+    }
+
+    .status-rejected {
+      background-color: #fee2e2;
+      color: #991b1b;
+    }
+
+    .status-manufacturing {
+      background-color: #dbeafe;
+      color: #1e40af;
+    }
+
+    .status-manufactured {
+      background-color: #e0e7ff;
+      color: #3730a3;
+    }
+
+    .status-dispatched {
+      background-color: #fef3c7;
+      color: #92400e;
+    }
+
+    .status-delivered {
+      background-color: #d1fae5;
+      color: #065f46;
+    }
+
+    .status-cancelled {
+      background-color: #fee2e2;
+      color: #991b1b;
+    }
+
+    .status-paid {
+      background-color: #d1fae5;
+      color: #065f46;
+    }
+
+    .status-unpaid {
+      background-color: #fee2e2;
+      color: #991b1b;
+    }
+
+    /* Action button styles */
+    .action-btn {
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: all 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-view {
+      background-color: var(--secondary);
+      color: white;
+    }
+
+    .btn-view:hover {
+      background-color: #0095cc;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: #e6004c;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 50px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0,162,255,0.3);
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0,162,255,0.4);
+    }
+
+    .glow-text {
+      text-shadow: 0 0 10px var(--primary), 0 0 20px var(--primary);
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 5px var(--primary), 0 0 10px var(--primary);
+      }
+      to {
+        text-shadow: 0 0 15px var(--primary), 0 0 30px var(--primary);
+      }
+    }
+
+    
+
+    .status-badge {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .status-pending {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .status-unpaid {
+      background: #fed7aa;
+      color: #9a3412;
+    }
+
+    .status-paid {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .status-cancelled {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .status-manufacturing {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .status-manufactured {
+      background: #f0f9ff;
+      color: #0369a1;
+    }
+
+    .status-dispatched {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .status-delivered {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .action-btn {
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-delete {
+      background: #ef4444;
+      color: white;
+    }
+
+    
+
+    .btn-view {
+      background: #3b82f6;
+      color: white;
+    }
+
+    
+
+    .loading {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 200px;
+    }
+
+    .spinner {
+      border: 4px solid #f3f3f3;
+      border-top: 4px solid var(--primary);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .empty-state i {
+      font-size: 4rem;
+      color: #9ca3af;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body class="dark">
+  <!-- Navigation -->
+  <nav class="nav-glass fixed top-0 left-0 right-0 z-50 py-4 px-6 flex justify-between items-center">
+    <div class="flex items-center">
+      <a href="index.html" class="flex items-center">
+        <img src="mario.png" alt="Noira Logo" class="h-12 mr-4">
+        <h1 class="text-xl font-bold pixel-font glow-text">NOIRA</h1>
+      </a>
+    </div>
+    
+    <!-- User Profile Dropdown -->
+    <div id="userProfile" class="relative hidden">
+      <button id="profileBtn" class="flex items-center space-x-2 bg-white dark:bg-gray-800 rounded-full p-2 shadow-lg hover:shadow-xl transition-all duration-200" onclick="toggleProfileDropdown()">
+        <img id="userAvatar" src="" alt="Profile" class="w-8 h-8 rounded-full border-2 border-primary">
+        <span id="userName" class="text-sm font-medium text-gray-700 dark:text-gray-300 hidden md:block"></span>
+        <i class="fas fa-chevron-down text-xs text-gray-500"></i>
+      </button>
+      
+      <!-- Dropdown Menu -->
+      <div id="profileDropdown" class="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-lg shadow-xl border border-gray-200 dark:border-gray-700 hidden z-50">
+        <div class="py-2">
+                     <a href="order-tracking.html" class="flex items-center px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+             <i class="fas fa-search mr-3"></i>
+             Track Order
+          </a>
+          <hr class="my-1 border-gray-200 dark:border-gray-600">
+          <button onclick="logout()" class="flex items-center w-full px-4 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+            <i class="fas fa-sign-out-alt mr-3"></i>
+            Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="pt-24 pb-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto">
+      <!-- Header -->
+      <div class="text-center mb-8">
+        <h1 class="text-3xl md:text-4xl font-bold mb-4">
+           <span class="text-primary">TRACK</span> ORDER
+        </h1>
+         <p class="text-lg text-gray-600 dark:text-gray-400">Track your NOIRA order by entering the Order ID</p>
+                 <div class="max-w-md mx-auto mt-6">
+           <form id="trackOrderForm" class="flex space-x-2">
+             <input type="text" id="orderIdInput" placeholder="Enter Order ID" 
+                    class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+             <button type="submit" class="btn-primary px-6 py-2">
+               <i class="fas fa-search mr-2"></i>Track
+             </button>
+           </form>
+         </div>
+      </div>
+
+      <!-- Loading State -->
+      <div id="loadingState" class="loading">
+        <div class="spinner"></div>
+      </div>
+
+                             <!-- Order Display Area -->
+         <div id="orderDisplayArea" class="max-w-4xl mx-auto hidden">
+           <!-- Order details will be displayed here -->
+         </div>
+        
+        <!-- Order Progress Modal -->
+        <div id="orderProgressModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center">
+          <div class="bg-white dark:bg-gray-800 rounded-lg p-6 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+              <h3 class="text-xl font-bold text-gray-800 dark:text-white">Order Progress</h3>
+              <button onclick="closeOrderProgressModal()" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200">
+                <i class="fas fa-times text-xl"></i>
+              </button>
+            </div>
+            <div id="orderProgressContent">
+              <!-- Order progress content will be loaded here -->
+            </div>
+          </div>
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="empty-state hidden">
+         <i class="fas fa-search"></i>
+         <h3 class="text-xl font-semibold text-gray-600 dark:text-gray-400 mb-2">Enter Order ID to Track</h3>
+         <p class="text-gray-500 dark:text-gray-500 mb-6">Enter your Order ID above to track your order status and progress.</p>
+        <a href="index.html" class="btn-primary">
+           <i class="fas fa-shopping-cart mr-2"></i>Place New Order
+        </a>
+      </div>
+
+      <!-- Not Logged In State -->
+      <div id="notLoggedInState" class="empty-state hidden">
+        <i class="fas fa-user-lock"></i>
+        <h3 class="text-xl font-semibold text-gray-600 dark:text-gray-400 mb-2">Please Log In</h3>
+         <p class="text-gray-500 dark:text-gray-500 mb-6">You need to be logged in to track orders.</p>
+        <a href="index.html" class="btn-primary">
+          <i class="fas fa-sign-in-alt mr-2"></i>Go to Login
+        </a>
+      </div>
+    </div>
+  </main>
+
+  
+
+  <!-- Firebase SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+    import { getFirestore, collection, query, where, getDocs, deleteDoc, doc, onSnapshot, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+
+    // Firebase configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyCcKv63vSgt2OQx60NQhsxRj843qXhu1rE",
+      authDomain: "noira-f16a5.firebaseapp.com",
+      projectId: "noira-f16a5",
+      storageBucket: "noira-f16a5.firebasestorage.app",
+      messagingSenderId: "17160414048",
+      appId: "1:17160414048:web:c0a1d6d1a8f45ead67b405",
+      measurementId: "G-J90VD9G3FG"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // Global variables
+    let currentUser = null;
+    let currentOrder = null;
+
+         // Form submission handler
+     document.getElementById('trackOrderForm').addEventListener('submit', function(e) {
+       e.preventDefault();
+       const orderId = document.getElementById('orderIdInput').value.trim();
+       if (orderId) {
+         trackOrder(orderId);
+       }
+     });
+
+    // Auth state observer
+    onAuthStateChanged(auth, (user) => {
+      const userProfile = document.getElementById('userProfile');
+      const notLoggedInState = document.getElementById('notLoggedInState');
+      
+      if (user) {
+        currentUser = user;
+        userProfile.classList.remove('hidden');
+        notLoggedInState.classList.add('hidden');
+        
+        // Set user profile info
+        const userAvatar = document.getElementById('userAvatar');
+        const userName = document.getElementById('userName');
+        
+        if (user.photoURL) {
+          userAvatar.src = user.photoURL;
+        } else {
+          userAvatar.src = 'https://ui-avatars.com/api/?name=' + encodeURIComponent(user.displayName || user.email) + '&background=ff0055&color=fff';
+        }
+        
+        userName.textContent = user.displayName || user.email.split('@')[0];
+        
+                 // Show empty state initially
+         document.getElementById('emptyState').classList.remove('hidden');
+      } else {
+        currentUser = null;
+        userProfile.classList.add('hidden');
+        notLoggedInState.classList.remove('hidden');
+        
+        // Hide other states
+        document.getElementById('loadingState').classList.add('hidden');
+        document.getElementById('ordersGrid').classList.add('hidden');
+        document.getElementById('emptyState').classList.add('hidden');
+      }
+    });
+
+         // Display order details
+     function displayOrder(order) {
+       const orderDisplayArea = document.getElementById('orderDisplayArea');
+       
+       let statusClass = 'status-pending';
+       let statusText = 'Pending';
+       
+       // Check main status first
+       if (order.status === 'pending_approval') {
+         statusClass = 'status-pending-approval';
+         statusText = 'Pending Approval';
+       } else if (order.status === 'approved') {
+         statusClass = 'status-approved';
+         statusText = 'Approved';
+       } else if (order.status === 'rejected') {
+         statusClass = 'status-rejected';
+         statusText = 'Rejected';
+       } else if (order.status === 'cancelled') {
+         statusClass = 'status-cancelled';
+         statusText = 'Cancelled';
+       } else if (order.status === 'manufacturing') {
+         statusClass = 'status-manufacturing';
+         statusText = 'Manufacturing';
+       } else if (order.status === 'manufactured') {
+         statusClass = 'status-manufactured';
+         statusText = 'Manufactured';
+       } else if (order.status === 'dispatched') {
+         statusClass = 'status-dispatched';
+         statusText = 'Dispatched';
+       } else if (order.status === 'delivered') {
+         statusClass = 'status-delivered';
+         statusText = 'Delivered';
+       } else if (order.paymentStatus === 'paid') {
+         statusClass = 'status-paid';
+         statusText = 'Paid';
+       } else if (order.paymentStatus === 'unpaid') {
+         statusClass = 'status-unpaid';
+         statusText = 'Unpaid';
+       }
+       
+       orderDisplayArea.innerHTML = `
+         <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
+           <div class="flex justify-between items-start mb-6">
+             <div>
+               <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">${order.product || 'Unknown Product'}</h3>
+               <p class="text-lg text-gray-600 dark:text-gray-400">Order ID: ${order.orderId || order.id}</p>
+             </div>
+             <div class="flex items-center space-x-3">
+               <span class="status-badge ${statusClass} text-lg px-4 py-2">${statusText}</span>
+               <button onclick="refreshCurrentOrder()" class="btn-secondary px-4 py-2">
+                 <i class="fas fa-sync-alt mr-2"></i>Refresh
+               </button>
+             </div>
+           </div>
+           
+           <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+             <div>
+               <h4 class="text-lg font-semibold text-gray-900 dark:text-white mb-3">Order Information</h4>
+               <div class="space-y-2">
+                 <div class="flex justify-between">
+                   <span class="text-gray-600 dark:text-gray-400">Amount:</span>
+                   <span class="font-bold text-primary text-lg">₹${order.totalPrice || 'N/A'}</span>
+                 </div>
+                 <div class="flex justify-between">
+                   <span class="text-gray-600 dark:text-gray-400">Payment:</span>
+                   <span class="font-medium text-gray-900 dark:text-white">${order.paymentStatus || 'unpaid'}</span>
+                 </div>
+                 <div class="flex justify-between">
+                   <span class="text-gray-600 dark:text-gray-400">Date:</span>
+                   <span class="text-gray-900 dark:text-white">${order.createdAt ? (order.createdAt.toDate ? new Date(order.createdAt.toDate()).toLocaleDateString() : new Date(order.createdAt).toLocaleDateString()) : 'N/A'}</span>
+                 </div>
+               </div>
+             </div>
+             
+             <div>
+               <h4 class="text-lg font-semibold text-gray-900 dark:text-white mb-3">Contact Information</h4>
+               <div class="space-y-2">
+                 <div class="flex justify-between">
+                   <span class="text-gray-600 dark:text-gray-400">Phone:</span>
+                   <span class="font-medium text-gray-900 dark:text-white">${order.customerPhone || 'N/A'}</span>
+                 </div>
+                 <div class="flex justify-between">
+                   <span class="text-gray-600 dark:text-gray-400">Email:</span>
+                   <span class="font-medium text-gray-900 dark:text-white">${order.customerEmail || 'N/A'}</span>
+                 </div>
+               </div>
+             </div>
+           </div>
+           
+           <div class="mb-6">
+             <h4 class="text-lg font-semibold text-gray-900 dark:text-white mb-3">Order Details</h4>
+             <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
+               <p class="text-gray-900 dark:text-white whitespace-pre-wrap">${order.orderDetails || 'No order details available'}</p>
+             </div>
+           </div>
+           
+           ${order.imageUrl ? `
+             <div class="mb-6">
+               <h4 class="text-lg font-semibold text-gray-900 dark:text-white mb-3">Product Image</h4>
+               <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
+                 <img src="${order.imageUrl}" alt="Product Image" class="max-w-full h-auto rounded-lg" style="max-height: 300px;">
+               </div>
+             </div>
+           ` : ''}
+           
+                       <div class="mt-8">
+              <h4 class="text-lg font-semibold text-gray-900 dark:text-white mb-4 text-center">Order Progress</h4>
+              ${createProgressSteps(order)}
+            </div>
+          </div>
+        `;
+      }
+
+      // Create progress steps for display
+      function createProgressSteps(order) {
+        const steps = [
+          { key: 'payment', label: 'Payment', icon: 'fa-credit-card', description: 'Payment received successfully' },
+          { key: 'approval', label: 'Approval', icon: 'fa-check-circle', description: 'Order under review' },
+          { key: 'manufacturing', label: 'Manufacturing', icon: 'fa-cogs', description: 'Product is being manufactured' },
+          { key: 'delivery', label: 'Delivery', icon: 'fa-shipping-fast', description: 'Product dispatched for delivery' }
+        ];
+        
+        let stepsHtml = '<div class="relative">';
+        
+        // Progress line
+        stepsHtml += '<div class="absolute left-5 top-0 bottom-0 w-0.5 bg-gray-300"></div>';
+        
+        steps.forEach((step, index) => {
+          const isCompleted = isStepCompleted(order, step.key);
+          const isCurrent = isCurrentStep(order, step.key);
+          const isCancelled = order.status === 'cancelled';
+          
+          let stepClass = 'bg-gray-300 text-gray-600';
+          let lineClass = 'bg-gray-300';
+          let iconClass = 'text-gray-400';
+          
+          if (isCancelled) {
+            stepClass = 'bg-red-500 text-white';
+            lineClass = 'bg-red-300';
+            iconClass = 'text-red-500';
+          } else if (isCompleted) {
+            stepClass = 'bg-green-500 text-white';
+            lineClass = 'bg-green-500';
+            iconClass = 'text-green-500';
+          } else if (isCurrent) {
+            stepClass = 'bg-primary text-white';
+            lineClass = 'bg-primary';
+            iconClass = 'text-primary';
+          }
+          
+          // Update progress line color for completed steps
+          if (index > 0) {
+            const prevStep = steps[index - 1];
+            const prevCompleted = isStepCompleted(order, prevStep.key);
+            if (prevCompleted) {
+              stepsHtml = stepsHtml.replace('bg-gray-300', 'bg-green-500');
+            }
+          }
+          
+          stepsHtml += `
+            <div class="relative flex items-center mb-6">
+              <div class="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center ${stepClass} shadow-lg z-10 relative">
+                <i class="fas ${step.icon}"></i>
+              </div>
+              
+              <div class="ml-6 flex-1">
+                <div class="flex items-center justify-between">
+                  <h5 class="font-semibold text-gray-900 dark:text-white">${step.label}</h5>
+                  <span class="text-sm px-3 py-1 rounded-full ${
+                    isCancelled ? 'bg-red-100 text-red-800' :
+                    isCompleted ? 'bg-green-100 text-green-800' : 
+                    isCurrent ? 'bg-primary bg-opacity-20 text-primary' : 'bg-gray-100 text-gray-600'
+                  }">
+                    ${isCancelled ? 'Cancelled' : isCompleted ? 'Completed' : isCurrent ? 'In Progress' : 'Pending'}
+                  </span>
+                </div>
+                
+                <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">
+                  ${getStepDescription(order, step.key)}
+                </p>
+                
+                ${isCurrent && !isCancelled ? `
+                  <div class="mt-2">
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                      <div class="bg-primary h-2 rounded-full animate-pulse" style="width: 60%"></div>
+                    </div>
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+          `;
+        });
+        
+                 stepsHtml += '</div>';
+         return stepsHtml;
+       }
+
+     // Track order by ID
+     async function trackOrder(orderId) {
+       if (!orderId || !orderId.trim()) {
+         showNotification('Please enter a valid Order ID', 'error');
+         return;
+       }
+      
+      const loadingState = document.getElementById('loadingState');
+       const orderDisplayArea = document.getElementById('orderDisplayArea');
+      const emptyState = document.getElementById('emptyState');
+      
+      loadingState.classList.remove('hidden');
+       orderDisplayArea.classList.add('hidden');
+      emptyState.classList.add('hidden');
+      
+      try {
+         // Query order by orderId
+        const ordersQuery = query(
+          collection(db, 'orders'),
+           where('orderId', '==', orderId.trim())
+        );
+        
+        const ordersSnapshot = await getDocs(ordersQuery);
+         
+         if (ordersSnapshot.empty) {
+           showNotification('Order not found. Please check your Order ID.', 'error');
+           emptyState.classList.remove('hidden');
+           return;
+         }
+         
+         const orderDoc = ordersSnapshot.docs[0];
+         const orderData = { id: orderDoc.id, ...orderDoc.data() };
+         
+         // Display the order
+         displayOrder(orderData);
+         orderDisplayArea.classList.remove('hidden');
+         
+       } catch (error) {
+         console.error('Error tracking order:', error);
+         showNotification('Error tracking order. Please try again.', 'error');
+       } finally {
+         loadingState.classList.add('hidden');
+       }
+     }
+
+    // Refresh current tracked order
+    window.refreshCurrentOrder = async function() {
+      const orderIdInput = document.getElementById('orderIdInput');
+      const orderId = orderIdInput.value.trim();
+      
+      if (!orderId) {
+        showNotification('No order to refresh. Please enter an Order ID first.', 'error');
+        return;
+      }
+      
+      await trackOrder(orderId);
+      showNotification('Order refreshed successfully!', 'success');
+    };
+
+
+
+      
+
+        
+        onSnapshot(ordersQuery, (snapshot) => {
+          console.log('Real-time update received:', snapshot.size, 'orders');
+          console.log('Snapshot docs:', snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })));
+          
+          userOrders = [];
+          snapshot.forEach((doc) => {
+            const orderData = { id: doc.id, ...doc.data() };
+            console.log('Processing order:', orderData);
+            userOrders.push(orderData);
+        });
+        
+        // Sort orders by creation date (newest first)
+        userOrders.sort((a, b) => {
+          if (a.createdAt && b.createdAt) {
+              const dateA = a.createdAt.toDate ? a.createdAt.toDate() : new Date(a.createdAt);
+              const dateB = b.createdAt.toDate ? b.createdAt.toDate() : new Date(b.createdAt);
+              return dateB - dateA;
+          }
+          return 0;
+        });
+        
+          console.log('Updated userOrders array:', userOrders);
+        renderUserOrders();
+          
+          // Update UI states
+          const ordersGrid = document.getElementById('ordersGrid');
+          const emptyState = document.getElementById('emptyState');
+        
+        if (userOrders.length === 0) {
+          emptyState.classList.remove('hidden');
+            ordersGrid.classList.add('hidden');
+        } else {
+            emptyState.classList.add('hidden');
+          ordersGrid.classList.remove('hidden');
+        }
+        }, (error) => {
+          console.error('Error in real-time listener:', error);
+        });
+    }
+
+    // Show notification
+    function showNotification(message, type = 'info') {
+      // Create notification element
+      const notification = document.createElement('div');
+      notification.className = `fixed top-4 right-4 p-4 rounded-lg shadow-lg z-50 transition-all duration-300 transform translate-x-full`;
+      
+      // Set colors based on type
+      if (type === 'success') {
+        notification.className += ' bg-green-500 text-white';
+      } else if (type === 'error') {
+        notification.className += ' bg-red-500 text-white';
+      } else {
+        notification.className += ' bg-blue-500 text-white';
+      }
+      
+      notification.innerHTML = `
+        <div class="flex items-center">
+          <span>${message}</span>
+          <button onclick="this.parentElement.parentElement.remove()" class="ml-4 text-white hover:text-gray-200">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      `;
+      
+      document.body.appendChild(notification);
+      
+      // Animate in
+      setTimeout(() => {
+        notification.classList.remove('translate-x-full');
+      }, 100);
+      
+      // Auto remove after 3 seconds
+      setTimeout(() => {
+        notification.classList.add('translate-x-full');
+        setTimeout(() => {
+          if (notification.parentElement) {
+            notification.remove();
+          }
+        }, 300);
+      }, 3000);
+    }
+
+
+
+    // Cancel order function
+    window.cancelOrder = async function(orderId) {
+      if (!currentUser) {
+        showNotification('Please log in first', 'error');
+        return;
+      }
+
+      const order = userOrders.find(order => order.id === orderId);
+      if (!order) {
+        showNotification('Order not found', 'error');
+        return;
+      }
+
+      // Only allow cancellation of pending approval orders
+      if (order.status !== 'pending_approval') {
+        showNotification('Only pending orders can be cancelled', 'error');
+        return;
+      }
+
+      if (confirm(`Are you sure you want to cancel order #${order.orderId}? This action cannot be undone.`)) {
+        try {
+          const orderRef = doc(db, 'orders', orderId);
+          await updateDoc(orderRef, {
+            status: 'cancelled',
+            cancelledAt: serverTimestamp(),
+            cancelledBy: currentUser.email,
+            cancellationReason: 'Customer cancelled'
+          });
+
+          showNotification('Order cancelled successfully', 'success');
+          
+          // Update local order
+          const orderIndex = userOrders.findIndex(o => o.id === orderId);
+          if (orderIndex !== -1) {
+            userOrders[orderIndex].status = 'cancelled';
+            userOrders[orderIndex].cancelledAt = new Date();
+            userOrders[orderIndex].cancelledBy = currentUser.email;
+            renderUserOrders();
+        }
+      } catch (error) {
+          console.error('Error cancelling order:', error);
+          showNotification('Error cancelling order: ' + error.message, 'error');
+        }
+      }
+    };
+
+    // Modify order function
+    window.modifyOrder = function(orderId) {
+      const order = userOrders.find(order => order.id === orderId);
+      if (!order) {
+        showNotification('Order not found', 'error');
+        return;
+      }
+
+      // Only allow modification of pending approval orders
+      if (order.status !== 'pending_approval') {
+        showNotification('Only pending orders can be modified', 'error');
+        return;
+      }
+
+      // Show modification modal
+      showModifyOrderModal(order);
+    };
+
+    // Show modify order modal
+    function showModifyOrderModal(order) {
+      const modal = document.createElement('div');
+      modal.className = 'fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center';
+      modal.id = 'modifyOrderModal';
+      
+      modal.innerHTML = `
+        <div class="bg-white dark:bg-gray-800 rounded-lg p-6 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+          <div class="flex justify-between items-center mb-6">
+            <h3 class="text-xl font-bold text-gray-800 dark:text-white">Modify Order #${order.orderId}</h3>
+            <button onclick="closeModifyOrderModal()" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200">
+              <i class="fas fa-times text-xl"></i>
+            </button>
+          </div>
+          
+          <form id="modifyOrderForm" class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Product Name</label>
+              <input type="text" id="modifyProduct" value="${order.product || ''}" 
+                     class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Order Details</label>
+              <textarea id="modifyOrderDetails" rows="3" 
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary">${order.orderDetails || ''}</textarea>
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Phone Number</label>
+              <input type="tel" id="modifyPhone" value="${order.customerPhone || ''}" 
+                     class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
+            </div>
+            
+            <div class="flex justify-end space-x-3 pt-4">
+              <button type="button" onclick="closeModifyOrderModal()" 
+                      class="px-4 py-2 text-gray-600 bg-gray-200 rounded-md hover:bg-gray-300">
+                Cancel
+              </button>
+              <button type="submit" 
+                      class="px-4 py-2 bg-primary text-white rounded-md hover:bg-primary-dark">
+                Save Changes
+              </button>
+            </div>
+          </form>
+        </div>
+      `;
+      
+      document.body.appendChild(modal);
+      
+      // Handle form submission
+      document.getElementById('modifyOrderForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        await saveOrderModifications(order.id);
+      });
+    }
+
+    // Save order modifications
+    async function saveOrderModifications(orderId) {
+      try {
+        const product = document.getElementById('modifyProduct').value;
+        const orderDetails = document.getElementById('modifyOrderDetails').value;
+        const phone = document.getElementById('modifyPhone').value;
+        
+        if (!product.trim() || !orderDetails.trim() || !phone.trim()) {
+          showNotification('Please fill in all fields', 'error');
+          return;
+        }
+        
+        const orderRef = doc(db, 'orders', orderId);
+        await updateDoc(orderRef, {
+          product: product.trim(),
+          orderDetails: orderDetails.trim(),
+          customerPhone: phone.trim(),
+          modifiedAt: serverTimestamp(),
+          modifiedBy: currentUser.email
+        });
+        
+        showNotification('Order modified successfully', 'success');
+        closeModifyOrderModal();
+        
+        // Update local order
+        const orderIndex = userOrders.findIndex(o => o.id === orderId);
+        if (orderIndex !== -1) {
+          userOrders[orderIndex].product = product.trim();
+          userOrders[orderIndex].orderDetails = orderDetails.trim();
+          userOrders[orderIndex].customerPhone = phone.trim();
+          userOrders[orderIndex].modifiedAt = new Date();
+          renderUserOrders();
+        }
+      } catch (error) {
+        console.error('Error modifying order:', error);
+        showNotification('Error modifying order: ' + error.message, 'error');
+      }
+    }
+
+    // Close modify order modal
+    window.closeModifyOrderModal = function() {
+      const modal = document.getElementById('modifyOrderModal');
+      if (modal) {
+        modal.remove();
+      }
+    };
+
+
+
+    // Render user orders
+    function renderUserOrders() {
+      const ordersGrid = document.getElementById('ordersGrid');
+      ordersGrid.innerHTML = '';
+      
+      userOrders.forEach(order => {
+        const orderCard = createUserOrderCard(order);
+        ordersGrid.appendChild(orderCard);
+      });
+    }
+
+    // Create user order card
+    function createUserOrderCard(order) {
+      const card = document.createElement('div');
+      card.className = 'order-card p-6';
+      
+      let statusClass = 'status-pending';
+      let statusText = 'Pending';
+      
+      // Check main status first
+      if (order.status === 'pending_approval') {
+        statusClass = 'status-pending-approval';
+        statusText = 'Pending Approval';
+      } else if (order.status === 'approved') {
+        statusClass = 'status-approved';
+        statusText = 'Approved';
+      } else if (order.status === 'rejected') {
+        statusClass = 'status-rejected';
+        statusText = 'Rejected';
+      } else if (order.status === 'manufacturing') {
+        statusClass = 'status-manufacturing';
+        statusText = 'Manufacturing';
+      } else if (order.status === 'manufactured') {
+        statusClass = 'status-manufactured';
+        statusText = 'Manufactured';
+      } else if (order.status === 'dispatched') {
+        statusClass = 'status-dispatched';
+        statusText = 'Dispatched';
+      } else if (order.status === 'delivered') {
+        statusClass = 'status-delivered';
+        statusText = 'Delivered';
+      } else if (order.status === 'cancelled') {
+        statusClass = 'status-cancelled';
+        statusText = 'Cancelled';
+      } else if (order.paymentStatus === 'paid') {
+        statusClass = 'status-paid';
+        statusText = 'Paid';
+      } else if (order.paymentStatus === 'unpaid') {
+        statusClass = 'status-unpaid';
+        statusText = 'Unpaid';
+      }
+      
+      card.innerHTML = `
+        <div class="flex justify-between items-start mb-4">
+          <div>
+            <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-1">${order.product || 'Unknown Product'}</h3>
+            <p class="text-sm text-gray-600 dark:text-gray-400">Order ID: ${order.orderId || order.id}</p>
+          </div>
+          <span class="status-badge ${statusClass}">${statusText}</span>
+        </div>
+        
+        <div class="space-y-3 mb-4">
+          <div class="flex justify-between">
+            <span class="text-gray-600 dark:text-gray-400">Amount:</span>
+            <span class="font-bold text-primary">₹${order.totalPrice || 'N/A'}</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-600 dark:text-gray-400">Payment:</span>
+            <span class="font-medium text-gray-900 dark:text-white">${order.paymentStatus || 'unpaid'}</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-600 dark:text-gray-400">Date:</span>
+            <span class="text-gray-900 dark:text-white">${order.createdAt ? (order.createdAt.toDate ? new Date(order.createdAt.toDate()).toLocaleDateString() : new Date(order.createdAt).toLocaleDateString()) : 'N/A'}</span>
+          </div>
+        </div>
+        
+        <div class="text-sm text-gray-600 dark:text-gray-400 mb-4 line-clamp-2" title="${order.orderDetails || 'No details'}">
+          ${order.orderDetails || 'No order details available'}
+        </div>
+        
+        <div class="flex space-x-2">
+          <button onclick="viewUserOrder('${order.id}')" class="action-btn btn-view">
+            <i class="fas fa-eye mr-1"></i>View Details
+          </button>
+          <button onclick="viewOrderProgress('${order.id}')" class="action-btn btn-primary">
+            <i class="fas fa-chart-line mr-1"></i>Track Progress
+          </button>
+          ${order.status === 'pending_approval' ? `
+            <button onclick="cancelOrder('${order.id}')" class="action-btn btn-delete">
+              <i class="fas fa-times mr-1"></i>Cancel Order
+            </button>
+            <button onclick="modifyOrder('${order.id}')" class="action-btn btn-secondary">
+              <i class="fas fa-edit mr-1"></i>Modify
+            </button>
+          ` : ''}
+        </div>
+      `;
+      
+      return card;
+    }
+
+    // View user order details
+    window.viewUserOrder = function(orderId) {
+      currentOrder = userOrders.find(order => order.id === orderId);
+      if (!currentOrder) return;
+      
+      const modalContent = document.getElementById('orderModalContent');
+      const statusClass = currentOrder.status === 'paid' ? 'status-paid' : 
+                         currentOrder.status === 'cancelled' ? 'status-cancelled' : 'status-pending';
+      
+      modalContent.innerHTML = `
+        <div class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Order Information</h3>
+              <div class="space-y-3">
+                <div class="flex justify-between">
+                  <span class="text-gray-600 dark:text-gray-400">Order ID:</span>
+                  <span class="font-medium text-gray-900 dark:text-white">${currentOrder.orderId || currentOrder.id}</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-gray-600 dark:text-gray-400">Product:</span>
+                  <span class="font-medium text-gray-900 dark:text-white">${currentOrder.product || 'N/A'}</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-gray-600 dark:text-gray-400">Amount:</span>
+                  <span class="font-bold text-primary">₹${currentOrder.totalPrice || 'N/A'}</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-gray-600 dark:text-gray-400">Status:</span>
+                  <span class="status-badge ${statusClass}">${currentOrder.status || 'pending'}</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-gray-600 dark:text-gray-400">Date:</span>
+                  <span class="text-gray-900 dark:text-white">${currentOrder.createdAt ? (currentOrder.createdAt.toDate ? new Date(currentOrder.createdAt.toDate()).toLocaleString() : new Date(currentOrder.createdAt).toLocaleString()) : 'N/A'}</span>
+                </div>
+              </div>
+            </div>
+            
+            <div>
+              <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Contact Information</h3>
+              <div class="space-y-3">
+                <div class="flex justify-between">
+                  <span class="text-gray-600 dark:text-gray-400">Phone:</span>
+                  <span class="font-medium text-gray-900 dark:text-white">${currentOrder.customerPhone || 'N/A'}</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-gray-600 dark:text-gray-400">Email:</span>
+                  <span class="font-medium text-gray-900 dark:text-white">${currentOrder.customerEmail || 'N/A'}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div>
+            <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Order Details</h3>
+            <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
+              <p class="text-gray-900 dark:text-white whitespace-pre-wrap">${currentOrder.orderDetails || 'No order details available'}</p>
+            </div>
+          </div>
+          
+          ${currentOrder.imageUrl ? `
+            <div>
+              <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Product Image</h3>
+              <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
+                <img src="${currentOrder.imageUrl}" alt="Product Image" class="max-w-full h-auto rounded-lg" style="max-height: 200px;">
+              </div>
+            </div>
+          ` : ''}
+          
+          <div class="flex justify-end pt-4 border-t border-gray-200 dark:border-gray-600">
+            <p class="text-sm text-gray-500 dark:text-gray-400">Contact admin to modify order status</p>
+          </div>
+        </div>
+      `;
+      
+      document.getElementById('orderModal').style.display = 'flex';
+    };
+
+    // Close order modal
+    window.closeOrderModal = function() {
+      document.getElementById('orderModal').style.display = 'none';
+      currentOrder = null;
+    };
+
+
+
+    // Toggle profile dropdown
+    window.toggleProfileDropdown = () => {
+      const dropdown = document.getElementById('profileDropdown');
+      dropdown.classList.toggle('hidden');
+    };
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', (e) => {
+      const userProfile = document.getElementById('userProfile');
+      const dropdown = document.getElementById('profileDropdown');
+      
+      if (!userProfile.contains(e.target) && !dropdown.classList.contains('hidden')) {
+        dropdown.classList.add('hidden');
+      }
+    });
+
+    // Logout function
+    window.logout = async () => {
+      try {
+        await signOut(auth);
+        // Close dropdown
+        document.getElementById('profileDropdown').classList.add('hidden');
+        // Redirect to home
+        window.location.href = 'index.html';
+      } catch (error) {
+        console.error('Logout error:', error);
+      }
+    };
+
+    
+
+    // View order progress
+    window.viewOrderProgress = function(orderId) {
+      const order = userOrders.find(order => order.id === orderId);
+      if (!order) return;
+      
+      const progressContent = document.getElementById('orderProgressContent');
+      
+      // Create progress steps
+      const progressSteps = createProgressSteps(order);
+      
+      progressContent.innerHTML = `
+        <div class="space-y-6">
+          <div class="text-center mb-6">
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-white mb-2">Order #${order.orderId}</h4>
+            <p class="text-gray-600 dark:text-gray-400">${order.product}</p>
+          </div>
+          
+          ${progressSteps}
+          
+                     <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
+             <h5 class="font-semibold text-gray-800 dark:text-white mb-2">Current Status</h5>
+             ${isOrderCancelled(order) ? `
+               <div class="text-center">
+                 <div class="text-red-500 text-lg font-semibold mb-2">❌ Order Cancelled</div>
+                 <p class="text-gray-600 dark:text-gray-400">
+                   This order was cancelled on ${order.cancelledAt ? (order.cancelledAt.toDate ? new Date(order.cancelledAt.toDate()).toLocaleDateString() : new Date(order.cancelledAt).toLocaleDateString()) : 'N/A'}
+                 </p>
+                 ${order.cancellationReason ? `<p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Reason: ${order.cancellationReason}</p>` : ''}
+               </div>
+             ` : `
+               <p class="text-gray-600 dark:text-gray-400">
+                 Your order is currently: <span class="font-medium text-primary">${getStatusText(order.status)}</span>
+               </p>
+               ${order.orderDetails ? `<p class="text-sm text-gray-500 dark:text-gray-400 mt-2">${order.orderDetails}</p>` : ''}
+             `}
+           </div>
+        </div>
+      `;
+      
+      document.getElementById('orderProgressModal').classList.remove('hidden');
+    };
+
+    // Create progress steps
+    function createProgressSteps(order) {
+      const steps = [
+        { key: 'payment', label: 'Payment', icon: 'fa-credit-card' },
+        { key: 'approval', label: 'Approval', icon: 'fa-check-circle' },
+        { key: 'manufacturing', label: 'Manufacturing', icon: 'fa-cogs' },
+        { key: 'delivery', label: 'Delivery', icon: 'fa-shipping-fast' }
+      ];
+      
+      let stepsHtml = '<div class="space-y-4">';
+      
+      steps.forEach((step, index) => {
+        const isCompleted = isStepCompleted(order, step.key);
+        const isCurrent = isCurrentStep(order, step.key);
+        
+        stepsHtml += `
+          <div class="flex items-center space-x-4">
+            <div class="flex-shrink-0">
+              <div class="w-10 h-10 rounded-full flex items-center justify-center ${
+                isCompleted ? 'bg-green-500 text-white' : 
+                isCurrent ? 'bg-primary text-white' : 'bg-gray-300 text-gray-600'
+              }">
+                <i class="fas ${step.icon}"></i>
+              </div>
+            </div>
+            <div class="flex-1">
+              <div class="flex items-center justify-between">
+                <span class="font-medium text-gray-800 dark:text-white">${step.label}</span>
+                <span class="text-sm ${
+                  isCompleted ? 'text-green-600' : 
+                  isCurrent ? 'text-primary' : 'text-gray-500'
+                }">
+                  ${isCompleted ? 'Completed' : isCurrent ? 'In Progress' : 'Pending'}
+                </span>
+              </div>
+              ${isCurrent ? `<div class="mt-1 text-xs text-gray-500">${getStepDescription(order, step.key)}</div>` : ''}
+            </div>
+          </div>
+        `;
+      });
+      
+      stepsHtml += '</div>';
+      return stepsHtml;
+    }
+
+    // Check if step is completed
+    function isStepCompleted(order, stepKey) {
+      if (stepKey === 'payment') return order.paymentStatus === 'paid';
+      if (stepKey === 'approval') return order.status === 'approved';
+      if (stepKey === 'manufacturing') return ['manufacturing', 'manufactured', 'dispatched', 'delivered'].includes(order.deliveryStatus);
+      if (stepKey === 'delivery') return order.deliveryStatus === 'delivered';
+      return false;
+    }
+
+    // Check if order is cancelled
+    function isOrderCancelled(order) {
+      return order.status === 'cancelled';
+    }
+
+    // Check if step is current
+    function isCurrentStep(order, stepKey) {
+      if (stepKey === 'payment') return order.paymentStatus === 'paid' && order.status === 'pending_approval';
+      if (stepKey === 'approval') return order.status === 'pending_approval' || order.status === 'approved';
+      if (stepKey === 'manufacturing') return ['approved', 'manufacturing', 'manufactured'].includes(order.status) || ['manufacturing', 'manufactured'].includes(order.deliveryStatus);
+      if (stepKey === 'delivery') return ['manufactured', 'dispatched'].includes(order.deliveryStatus);
+      return false;
+    }
+
+    // Get step description
+    function getStepDescription(order, stepKey) {
+      if (stepKey === 'payment') return 'Payment received successfully';
+      if (stepKey === 'approval') return order.status === 'pending_approval' ? 'Order under review' : 'Order approved';
+      if (stepKey === 'manufacturing') {
+        if (order.deliveryStatus === 'manufacturing') return 'Product is being manufactured';
+        if (order.deliveryStatus === 'manufactured') return 'Product manufacturing completed';
+        return 'Waiting for approval';
+      }
+      if (stepKey === 'delivery') {
+        if (order.deliveryStatus === 'dispatched') return 'Product dispatched for delivery';
+        if (order.deliveryStatus === 'delivered') return 'Product delivered successfully';
+        return 'Waiting for manufacturing';
+      }
+      return '';
+    }
+
+    // Close order progress modal
+    window.closeOrderProgressModal = function() {
+      document.getElementById('orderProgressModal').classList.add('hidden');
+    };
+
+    // Close progress modal when clicking outside
+    document.getElementById('orderProgressModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeOrderProgressModal();
+      }
+    });
+
+    // Get status class for styling
+    function getStatusClass(status) {
+      switch (status) {
+        case 'pending_approval':
+          return 'status-pending-approval';
+        case 'approved':
+          return 'status-approved';
+        case 'rejected':
+          return 'status-rejected';
+        case 'manufacturing':
+          return 'status-manufacturing';
+        case 'manufactured':
+          return 'status-manufactured';
+        case 'dispatched':
+          return 'status-dispatched';
+        case 'delivered':
+          return 'status-delivered';
+        case 'paid':
+          return 'status-paid';
+        case 'unpaid':
+          return 'status-unpaid';
+        default:
+          return 'status-pending';
+      }
+    }
+
+    // Get status text for display
+    function getStatusText(status) {
+      switch (status) {
+        case 'pending_approval':
+          return 'Pending Approval';
+        case 'approved':
+          return 'Approved';
+        case 'rejected':
+          return 'Rejected';
+        case 'cancelled':
+          return 'Cancelled';
+        case 'manufacturing':
+          return 'Manufacturing';
+        case 'manufactured':
+          return 'Manufactured';
+        case 'dispatched':
+          return 'Dispatched';
+        case 'delivered':
+          return 'Delivered';
+        case 'paid':
+          return 'Paid';
+        case 'unpaid':
+          return 'Unpaid';
+        default:
+          return 'Pending';
+      }
+    }
+  </script>
+</body>
+</html> 
